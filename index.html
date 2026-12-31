@@ -154,6 +154,88 @@ footer p{color:var(--mute)}
 .strip a{flex:none;width:118px;scroll-snap-align:start;border:1px solid var(--line);border-radius:12px;padding:6px;background:#fff;text-align:center}
 .strip img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:8px;background:#fff}
 .strip b{display:block;font:800 .8rem var(--head);margin-top:4px}
+
+/* ===== design system ===== */
+:root{
+  --t-xs:.72rem;--t-s:.8rem;--t-m:.9rem;--t-l:1.05rem;--t-xl:1.3rem;--t-2xl:1.6rem;
+  --s1:6px;--s2:10px;--s3:14px;--s4:20px;--s5:28px;--s6:40px;
+  --r-s:10px;--r-m:14px;--r-l:18px;
+  --ink:#141414;--mute:#63636b;--line:#e9e9ee;--bg:#f7f7f9;--card:#fff;
+  --gold:#C9A227;--gold-soft:#fdf6e3;--gold-line:#ecdfb4;
+}
+html{background:var(--bg)}
+body{font-size:var(--t-m);color:var(--ink);background:var(--bg)}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:var(--s3)}
+.topbar{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 10px #0000000d}
+.topbar header{padding-block:var(--s2)}
+header .wrap{display:flex;align-items:center;gap:var(--s2)}
+header .logo{width:42px;height:42px}
+.brand h1{font-size:var(--t-l);font-weight:800;line-height:1.2}
+.brand p{font-size:var(--t-xs);color:var(--mute);margin-top:2px}
+header .wa{margin-inline-start:auto;padding:0 var(--s3);min-height:38px;font-size:var(--t-s);background:var(--gold-soft);border-color:var(--gold-line);border-radius:999px;color:var(--ink)}
+.bar{padding-bottom:var(--s2)}
+.bar .wrap{display:block;padding-inline:var(--s3)}
+.field{border:1px solid var(--line);border-radius:999px;background:#fafafa;padding:0 var(--s3);min-height:42px}
+.field input{font-size:var(--t-m)}
+.chips{gap:var(--s1);padding:var(--s2) 0 2px}
+.chips button{border-radius:999px;padding:0 var(--s3);min-height:34px;font-size:var(--t-s);background:#fff;color:var(--mute)}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.trust{background:var(--gold-soft);border-bottom:1px solid var(--gold-line)}
+.trust .wrap{display:flex;gap:var(--s4);overflow-x:auto;padding-block:var(--s2);scrollbar-width:none}
+.trust .wrap::-webkit-scrollbar{display:none}
+.trust span{flex:none;font-size:var(--t-xs);font-weight:700;color:#7a5f12}
+.trust span::before{content:"✓";margin-inline-end:4px}
+main{padding-top:var(--s3)}
+main section{padding-block:var(--s4)}
+main h2.title{font-size:var(--t-xl);margin-bottom:var(--s3);font-weight:800}
+.hero{padding-block:var(--s4) var(--s1)}
+.hero h2{font-size:var(--t-2xl);line-height:1.35}
+.hero p{font-size:var(--t-m);color:var(--mute);margin-top:var(--s1)}
+.hero::after{margin-top:var(--s3)}
+.strip{gap:var(--s2);padding-top:var(--s3)}
+.strip a{width:104px;border-radius:var(--r-s);border-color:var(--line)}
+.strip b{font-size:var(--t-xs)}
+.grid{gap:var(--s2)}
+@media(min-width:900px){.grid{gap:var(--s4)}}
+.card{border-radius:var(--r-m);padding:var(--s2);border-color:var(--line);background:var(--card);box-shadow:0 1px 3px #00000008}
+.photo{border-radius:var(--r-s);background:#fbfbfc;border-color:var(--line)}
+.card h3{font-size:var(--t-s);line-height:1.5;height:3em;margin-top:var(--s2)}
+.price{font-size:var(--t-l);margin-top:2px}
+.price small{font-size:var(--t-xs)}
+.ship{margin-top:var(--s1);font-size:var(--t-xs);border-radius:var(--r-s);padding:3px 6px;line-height:1.5}
+.ret{margin-top:3px;font-size:var(--t-xs);line-height:1.5;color:var(--mute)}
+.avail{font-size:var(--t-xs);margin-top:var(--s1)}
+.meta{font-size:var(--t-xs);margin-bottom:var(--s1)}
+.order{min-height:42px;border-radius:var(--r-s);font-size:var(--t-m);color:#fff}
+.dig-grid{margin-top:var(--s3)}
+.dig{border-radius:var(--r-m)}
+.dig-visual{border-radius:var(--r-s);background:#fbfbfc;border-color:var(--line)}
+.dig h3{font-size:var(--t-m);height:auto;line-height:1.5;margin-top:var(--s2)}
+.dig-desc{font-size:var(--t-s);margin-top:var(--s1);line-height:1.6}
+.dig-k{font-size:var(--t-xs);margin-top:var(--s2)}
+.dig-list,.dig-for{font-size:var(--t-xs);line-height:1.6}
+.dig-bundle,.dig-pay{border-radius:var(--r-m);padding:var(--s3)}
+.dig-bundle h3,.dig-pay h3{font-size:var(--t-l)}
+.dig-pay ul{font-size:var(--t-s);line-height:1.7}
+footer{margin-top:var(--s5);padding-block:var(--s5) var(--s6);background:#fff;border-top:1px solid var(--line);border-top-width:1px}
+footer .fbrand{display:flex;align-items:center;justify-content:center;gap:var(--s2);margin-bottom:var(--s3)}
+footer .fbrand .logo{width:38px;height:38px}
+footer .fbrand b{display:block;font:800 var(--t-m) var(--head)}
+footer .fbrand span{display:block;font-size:var(--t-xs);color:var(--mute)}
+footer h2{font-size:var(--t-l)}
+footer a.num{font-size:var(--t-xl);margin-block:var(--s2)}
+.fpoli{display:grid;gap:var(--s1);margin-top:var(--s3);font-size:var(--t-xs);color:var(--mute);list-style:none;padding:0}
+.fpoli li::before{content:"·";margin-inline-end:6px;color:var(--gold)}
+.empty{font-size:var(--t-m)}
+.results{font-size:var(--t-s)}
+@media(min-width:900px){header .logo{width:48px;height:48px}.hero h2{font-size:2.1rem}}
+
+.topbar{transition:box-shadow .2s}
+.topbar.compact header{padding-block:4px}
+.topbar.compact .brand p{display:none}
+.topbar.compact header .logo{width:30px;height:30px}
+.topbar.compact .brand h1{font-size:.86rem}
+.topbar.compact .chips{padding-top:6px}
 </style>
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon-180.png">
@@ -166,7 +248,7 @@ footer p{color:var(--mute)}
 
 <button class="intro" id="intro" aria-label="تخطي المقدمة"><svg class="logo"><use href="#logo"/></svg><strong>Eng Potter</strong><span>اضغط للتخطي</span></button>
 
-<header><div class="wrap">
+<div class="topbar"><header><div class="wrap">
 <svg class="logo" role="img" aria-label="شعار Eng Potter"><use href="#logo"/></svg>
 <div class="brand"><h1>Eng Potter</h1><p>منتجات وخدمات رقمية</p></div>
 <a class="wa" href="https://wa.me/201037731767" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wai"/></svg>واتساب</a>
@@ -182,7 +264,8 @@ footer p{color:var(--mute)}
 <ul class="results" id="results" hidden></ul>
 <p class="sr" id="live" aria-live="polite"></p>
 <nav class="chips" id="chips" aria-label="التصنيفات"></nav>
-</div></div>
+</div></div></div>
+<div class="trust"><div class="wrap"><span>الدفع عند الاستلام</span><span>توصيل لكل المحافظات</span><span>دعم على واتساب</span></div></div>
 
 <main class="wrap">
 <div class="hero"><h2>منتجات بتوصلك لباب البيت</h2><p>الدفع عند الاستلام · توصيل لكل المحافظات.</p>
@@ -295,9 +378,10 @@ footer p{color:var(--mute)}
 </div></div>
 
 <footer><div class="wrap">
+<div class="fbrand"><svg class="logo" role="img" aria-label="شعار Eng Potter"><use href="#logo"/></svg><div><b>Eng Potter</b><span>منتجات وخدمات رقمية</span></div></div>
 <h2>تواصل معانا</h2>
 <a class="num" href="https://wa.me/201037731767" target="_blank" rel="noopener" dir="ltr">+20 103 773 1767</a>
-<p>واتساب · الدفع عند الاستلام للمنتجات · توصيل 2-5 أيام</p>
+<ul class="fpoli"><li>الدفع عند الاستلام للمنتجات</li><li>توصيل لكل المحافظات</li><li>المنتجات الرقمية بتتسلم على واتساب في نفس اليوم</li></ul>
 </div></footer>
 
 <script>
@@ -550,6 +634,8 @@ fetch("products.json",{cache:"no-store"})
   .then(d=>{ addProducts((d&&d.products&&d.products.length)?d.products:FALLBACK); fillStrip(); })
   .catch(()=>{ addProducts(FALLBACK); fillStrip(); });
 
+
+addEventListener("scroll",()=>{const t=document.querySelector(".topbar");if(t)t.classList.toggle("compact",scrollY>70);},{passive:true});
 </script>
 </body>
 </html>
