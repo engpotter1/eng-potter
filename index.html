@@ -116,6 +116,8 @@ footer p{color:var(--mute)}
 .total{margin-top:12px;font-size:.95rem;font-weight:700;color:#333}
 .total b{font-family:var(--head);font-size:1.3rem}
 .sheet .order{margin-top:16px;min-height:52px}
+.plat{font-size:.72rem;font-weight:700;color:#7a5f12;background:#fbf4dd;border:1px solid #e8dbaa;border-radius:999px;padding:2px 9px;display:inline-block;margin-top:6px}
+.sheet .plat{margin-top:10px}
 </style>
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon-180.png">
@@ -160,6 +162,7 @@ footer p{color:var(--mute)}
 <div class="sh-main"><img id="sh-main" alt=""></div>
 <div class="thumbs" id="sh-thumbs"></div>
 <h3 id="sh-title"></h3>
+<span class="plat" id="sh-plat"></span>
 <p class="desc" id="sh-desc"></p>
 <p class="price" id="sh-price"></p>
 <div class="qty"><button id="sh-minus" type="button" aria-label="تقليل الكمية">−</button><span id="sh-n">1</span><button id="sh-plus" type="button" aria-label="زيادة الكمية">+</button></div>
@@ -177,17 +180,9 @@ footer p{color:var(--mute)}
 /* ====== عدّل بياناتك هنا ====== */
 const SAMPLE_PRICES = false;   // خليها false بعد ما تحط أسعارك الحقيقية
 const WA = "201037731767";
-const CATS = ["ترجمة ولغات","كتابة ومحتوى","تصميم","بيانات وبرمجة","سماعات وصوتيات","أجهزة منزلية","إضاءة","شعر وتجميل"];
+const CATS = ["ترجمة ولغات","كتابة ومحتوى","تصميم","بيانات وبرمجة","سماعات وصوتيات","أجهزة منزلية","إضاءة","شعر وتجميل","إلكترونيات","أدوات ومعدات","ملابس وإكسسوار"];
 // [الاسم, السعر, رقم التصنيف, الرسمة, كلمات بحث, رابط/صورة data: اختياري]
-const PRODUCTS = [
- ["سماعة Anker Soundcore R50i",749,4,"buds","سماعه سماعات انكر anker soundcore r50i ايربودز بلوتوث earbuds","earbuds.jpg","سماعة بلوتوث لاسلكية بعلبة شحن، صوت نقي واستخدام مريح طول اليوم.",["earbuds.jpg","earbuds-2.jpg","earbuds-3.jpg","earbuds-4.jpg","earbuds-5.jpg","earbuds-6.jpg"]],
- ["مكواة بخار عمودية محمولة",750,5,"steamer","مكواه بخار عموديه ملابس steamer iron كوي","steamer.jpg","مكواة بخار عمودية محمولة، تكوي من غير طاولة كوي ومناسبة للسفر.",["steamer.jpg","steamer-2.jpg","steamer-3.jpg","steamer-4.jpg"]],
- ["شبكة إضاءة LED 2×2 متر",450,6,"net","شبكه اضائه led لمبه نور زينه light net","led.jpg","شبكة إضاءة LED مقاس 2×2 متر، للزينة والمناسبات.",["led.jpg","led-2.jpg","led-3.jpg","led-4.jpg"]],
- ["الفرشة الحرارية الدوارة",900,7,"brush","فرشه حراريه دواره hot air brush شعر تصفيف","hotbrush.jpg","فرشاة تصفيف حرارية دوارة، 3 مستويات حرارة، وسلك دوّار 360°.",["hotbrush.jpg","hotbrush-2.jpg","hotbrush-3.jpg","hotbrush-4.jpg","hotbrush-5.jpg"]],
- ["دفاية محمولة 1500 واط",700,5,"heater","دفايه heater تدفئه شتاء 1500 واط محموله","heater.jpg","دفاية محمولة بقوة 1500 واط، مناسبة للغرفة والمكتب.",["heater.jpg","heater-2.jpg","heater-3.jpg","heater-4.jpg"]],
- ["فرشاة وان ستيب الأصلية",370,7,"onestep","فرشاه وان ستيب one step hair brush شعر","onestep.jpg","فرشاة وان ستيب بثلاثة أوضاع حرارة وسرعة، وسلك دوّار 1.5 متر.",["onestep.jpg","onestep-2.jpg","onestep-3.jpg","onestep-4.jpg","onestep-5.jpg"]],
- ["جهاز عرض فيديو واي فاي LED",2300,5,"projector","بروجيكتور projector جهاز عرض واي فاي led سينما","projector.jpg","جهاز عرض LED واي فاي مع ريموت، يتوصل بالموبايل ويتعرض على الحائط.",["projector.jpg","projector-2.jpg","projector-3.jpg","projector-4.jpg","projector-5.jpg"]]
-];
+const PRODUCTS = [];  // تُحمَّل من products.json
 // [الاسم, السعر, رقم التصنيف, الرسمة, كلمات بحث, الصورة الرئيسية, الوصف, كل الصور]
 // [الاسم, السعر, رقم التصنيف, الرسمة, كلمات بحث, الوحدة]
 const SERVICES = [
@@ -235,8 +230,7 @@ const norm = s => s.toLowerCase()
   .replace(/\s+/g," ").trim();
 
 const items = [
-  ...PRODUCTS.map(p=>({name:p[0],price:p[1],cat:p[2],art:p[3],keys:p[4],img:p[5],desc:p[6],imgs:p[7],type:"products"})),
-  ...SERVICES.map(p=>({name:p[0],price:p[1],cat:p[2],art:p[3],keys:p[4],unit:p[5],type:"services"}))
+    ...SERVICES.map(p=>({name:p[0],price:p[1],cat:p[2],art:p[3],keys:p[4],unit:p[5],type:"services"}))
 ];
 items.forEach((it,i)=>{
   it.hay = norm(`${it.name} ${CATS[it.cat]} ${it.keys}`);
@@ -245,6 +239,7 @@ items.forEach((it,i)=>{
   li.className = "card"; li.id = "i"+i;
   li.innerHTML = `<div class="photo">${it.img?`<img src="${it.img}" alt="${it.name}" loading="lazy">`:`<svg viewBox="0 0 100 100" role="img" aria-label="رسم توضيحي: ${it.name}">${ART[it.art]}</svg>`}</div>
   <h3>${it.name}</h3>
+  ${it.platform?`<span class="plat">${it.platform}</span>`:""}
   <p class="price">${money(it.price)}${it.unit?`<small>${it.unit}</small>`:""}</p>
   <p class="avail">الطلب على واتساب</p>
   <p class="meta">${it.type==="products"?"<span>الدفع عند الاستلام ·</span> <span>توصيل لكل المحافظات</span>":"<span>خدمة رقمية ·</span> <span>التفاصيل على واتساب</span>"}</p>
@@ -338,6 +333,7 @@ function waOrder(it,n){
 function renderSheet(){
   if(!cur) return;
   $("#sh-title").textContent=cur.name;
+  const pl=$("#sh-plat"); pl.textContent=cur.platform||""; pl.hidden=!cur.platform;
   $("#sh-desc").textContent=cur.desc||"";
   $("#sh-price").textContent=money(cur.price);
   $("#sh-n").textContent=qty;
@@ -374,6 +370,35 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!sheet.hidden)close
 window.addEventListener("popstate",()=>{ if(pushed){ pushed=false; closeSheet(true); } });
 $("#sh-minus").onclick=()=>{qty=Math.max(1,qty-1); renderSheet();};
 $("#sh-plus").onclick=()=>{qty=Math.min(99,qty+1); renderSheet();};
+
+/* ---------- المنتجات من ملف البيانات ---------- */
+function cardHTML(it){
+  return `<div class="photo">${it.img?`<img src="${it.img}" alt="${it.name}" loading="lazy">`:`<svg viewBox="0 0 100 100" role="img" aria-label="${it.name}">${ART[it.art]||""}</svg>`}</div>
+  <h3>${it.name}</h3>
+  ${it.platform?`<span class="plat">${it.platform}</span>`:""}
+  <p class="price">${money(it.price)}${it.unit?`<small>${it.unit}</small>`:""}</p>
+  <p class="avail">الطلب على واتساب</p>
+  <p class="meta"><span>الدفع عند الاستلام ·</span> <span>توصيل لكل المحافظات</span></p>
+  <a class="order" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(`السلام عليكم، عايز أطلب: ${it.name} — ${money(it.price)}`)}" aria-label="اطلب ${it.name}">اطلب</a>`;
+}
+function addProducts(list){
+  list.forEach(p=>{
+    const it={name:p.title,price:p.price,cat:CATS.indexOf(p.category),art:null,keys:p.keys||"",
+      img:(p.images&&p.images[0])||null,imgs:p.images||[],desc:p.desc||"",platform:p.platform||"",type:"products"};
+    it.hay=norm(`${it.name} ${CATS[it.cat]||""} ${it.keys} ${it.platform}`);
+    const li=document.createElement("li");
+    li.className="card"; li.dataset.open="1"; li.tabIndex=0;
+    li.innerHTML=cardHTML(it);
+    li.addEventListener("click",e=>{if(e.target.closest("a"))return; openSheet(it);});
+    li.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault(); openSheet(it);}});
+    it.el=li; items.push(it); $("#products .grid").append(li);
+  });
+  apply();
+}
+fetch("products.json",{cache:"no-store"})
+  .then(r=>r.json())
+  .then(d=>{ addProducts(d.products||[]); })
+  .catch(()=>{ $("#hp").textContent="المنتجات (تعذّر تحميل القائمة، حدّث الصفحة)"; });
 
 </script>
 </body>
