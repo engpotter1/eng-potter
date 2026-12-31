@@ -264,6 +264,8 @@ main section{background:transparent}
 .of-done strong{display:block;font-size:var(--t-l);margin-bottom:4px}
 .of-alt{font-size:var(--t-xs);color:var(--mute);margin-top:var(--s2);text-align:center}
 .of-alt a{text-decoration:underline}
+.of-err{margin-top:var(--s2);background:#fdecea;border:1px solid #f5c2bd;color:#8c1d18;border-radius:var(--r-s);padding:10px 12px;font-size:var(--t-s);line-height:1.6}
+.of-err a{text-decoration:underline}
 .of-link{display:block;text-align:center;font-size:var(--t-xs);margin-top:6px;color:#7a5f12;text-decoration:underline;padding:4px}
 .of-sheet{margin-top:8px;min-height:48px;font-size:var(--t-m)}
 </style>
@@ -394,7 +396,7 @@ main section{background:transparent}
 <h2 class="title" id="ho">اطلب أونلاين</h2>
 <div class="of">
 <p class="of-sub">اكتب بياناتك تحت، وهنكلمك على واتساب لتأكيد التوصيل.</p>
-<form id="order-form" action="https://docs.google.com/forms/d/e/1FAIpQLScS0aodWduKiR_JwvfS65qoTo64u3WmLjGiUtTGCwzoLuRa8Q/formResponse" method="POST" target="of-sink">
+<form id="order-form" action="/api/order" method="POST">
 <div class="of-grid">
 <label class="of-f"><span>الاسم بالكامل <b>*</b></span><input name="entry.739923352" type="text" autocomplete="name" required></label>
 <label class="of-f"><span>رقم الموبايل <b>*</b></span><input name="entry.539124046" type="tel" inputmode="tel" autocomplete="tel" required></label>
@@ -406,6 +408,7 @@ main section{background:transparent}
 <label class="of-f full"><span>ملاحظة (اختياري)</span><textarea name="entry.532174147"></textarea></label>
 </div>
 <button class="of-btn" id="of-submit" type="submit">ابعت الطلب</button>
+<p class="of-err" id="of-err" role="alert" hidden>الطلب ما وصلش. جرّب تاني، أو <a href="https://wa.me/201037731767" target="_blank" rel="noopener">ابعته على واتساب</a>.</p>
 <p class="of-alt">أو <a href="https://wa.me/201037731767" target="_blank" rel="noopener">اطلب على واتساب</a> زي الأول.</p>
 </form>
 <div class="of-done" id="of-done" role="status" hidden><strong>تم استلام طلبك</strong>هنكلمك على واتساب لتأكيد التوصيل.</div>
@@ -746,9 +749,29 @@ document.addEventListener("click",e=>{
   if(a){ e.preventDefault(); ofPrefill(a.dataset.of||"",a.dataset.var||""); }
 });
 if(ofForm){
-  ofForm.addEventListener("submit",()=>{
-    const b=$("#of-submit"); if(b) b.disabled=true;
-    setTimeout(()=>{ ofForm.hidden=true; if(ofDone){ ofDone.hidden=false; ofDone.scrollIntoView({behavior:"smooth",block:"center"}); } },700);
+  ofForm.addEventListener("submit",async e=>{
+    e.preventDefault();
+    if(!ofForm.reportValidity()) return;
+    const b=$("#of-submit"), err=$("#of-err");
+    if(err) err.hidden=true;
+    if(b){ b.disabled=true; b.textContent="بيتبعت…"; }
+    const fd=new FormData(ofForm);
+    const payload={name:fd.get("entry.739923352"),phone:fd.get("entry.539124046"),gov:fd.get("entry.652081148"),
+      address:fd.get("entry.917372229"),product:fd.get("entry.1270418694"),variant:fd.get("entry.611316287"),
+      qty:fd.get("entry.323186203"),note:fd.get("entry.532174147")};
+    let ok=false;
+    try{
+      const r=await fetch("/api/order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+      const j=await r.json().catch(()=>({}));
+      ok=r.ok&&j&&j.ok;
+    }catch(_){ ok=false; }
+    if(ok){
+      ofForm.hidden=true;
+      if(ofDone){ ofDone.hidden=false; ofDone.scrollIntoView({behavior:"smooth",block:"center"}); }
+    }else{
+      if(err) err.hidden=false;
+      if(b){ b.disabled=false; b.textContent="ابعت الطلب"; }
+    }
   });
 }
 document.querySelectorAll(".dig").forEach(c=>{
