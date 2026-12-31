@@ -268,6 +268,16 @@ main section{background:transparent}
 .of-err{margin-top:var(--s2);background:#fdecea;border:1px solid #f5c2bd;color:#8c1d18;border-radius:var(--r-s);padding:10px 12px;font-size:var(--t-s);line-height:1.6}
 .of-err a{text-decoration:underline}
 .of-link{display:block;text-align:center;font-size:var(--t-xs);margin-top:6px;color:#7a5f12;text-decoration:underline;padding:4px}
+/* ---------- شاشة الطلب ---------- */
+.of-top{display:none}
+body.order-open{overflow:hidden}
+body.order-open #order{position:fixed;inset:0;z-index:90;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg);margin:0;padding:0 0 var(--s5)}
+body.order-open #order #ho{display:none}
+body.order-open .of-top{display:flex;align-items:center;gap:var(--s2);position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:10px var(--s3);margin-bottom:var(--s3)}
+.of-top .of-back{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font:700 var(--t-s) var(--head);cursor:pointer}
+.of-top .of-top-t{font:800 var(--t-m) var(--head);color:var(--ink)}
+body.order-open #order>.of{max-width:760px;margin:var(--s3) var(--s3) 0}
+@media(min-width:820px){body.order-open #order>.of{margin:var(--s4) auto 0}}
 .of-sheet{margin-top:8px;min-height:48px;font-size:var(--t-m)}
 
 /* ---------- خلفية متحركة ---------- */
@@ -433,6 +443,7 @@ main,footer{position:relative;z-index:1}
 <div class="empty" id="empty" hidden><strong>لا توجد نتائج</strong>جرّب كلمة تانية، أو ابعتلنا على <a href="https://wa.me/201037731767" target="_blank" rel="noopener"><u>واتساب</u></a>.</div>
 <noscript><p class="empty">لعرض المنتجات فعّل JavaScript، أو كلّمنا على <a href="https://wa.me/201037731767">واتساب</a>.</p></noscript>
 <section id="order" aria-labelledby="ho">
+<div class="of-top"><button class="of-back" id="of-close" type="button" aria-label="رجوع للمتجر">→ رجوع للمتجر</button><span class="of-top-t">اطلب أونلاين</span></div>
 <h2 class="title" id="ho">اطلب أونلاين</h2>
 <div class="of">
 <p class="of-sub">اكتب بياناتك تحت، وهنكلمك على واتساب لتأكيد التوصيل.</p>
@@ -775,14 +786,29 @@ fetch("products.json",{cache:"no-store"})
 
 /* ---------- استمارة الطلب ---------- */
 const ofForm=$("#order-form"), ofDone=$("#of-done"), ofProd=$("#of-product"), ofVar=$("#of-variant");
-function ofPrefill(name,variant){
+function ofPrefill(name,variant,push){
   if(!ofForm) return;
   if(name&&ofProd) ofProd.value=name;
   if(ofVar) ofVar.value=variant||"";
   ofForm.hidden=false; if(ofDone) ofDone.hidden=true;
-  const b=$("#of-submit"); if(b) b.disabled=false;
-  const sec=$("#order"); if(sec) sec.scrollIntoView({behavior:"smooth",block:"start"});
-  setTimeout(()=>{ if(ofProd){ try{ ofProd.focus({preventScroll:true}); }catch(e){ ofProd.focus(); } } },450);
+  const b=$("#of-submit"); if(b){ b.disabled=false; b.textContent="ابعت الطلب"; }
+  const err=$("#of-err"); if(err) err.hidden=true;
+  document.body.classList.add("order-open");
+  const sec=$("#order"); if(sec) sec.scrollTop=0;
+  if(push!==false){ try{ if(!(history.state&&history.state.order)) history.pushState({order:1},"","#order"); }catch(e){} }
+  setTimeout(()=>{ if(ofProd){ try{ ofProd.focus({preventScroll:true}); }catch(e){ ofProd.focus(); } } },350);
+}
+function ofClose(fromPop){
+  document.body.classList.remove("order-open");
+  if(fromPop) return;
+  if(history.state&&history.state.order){ history.back(); }
+  else if(location.hash==="#order"){ try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} }
+}
+addEventListener("popstate",()=>{ if(document.body.classList.contains("order-open")) ofClose(true); });
+document.addEventListener("click",e=>{ const c=e.target.closest("#of-close"); if(c){ e.preventDefault(); ofClose(false); } });
+if(location.hash==="#order"){
+  const q=new URLSearchParams(location.search);
+  addEventListener("load",()=>ofPrefill(q.get("p")||"",q.get("v")||"",false));
 }
 document.addEventListener("click",e=>{
   const a=e.target.closest("a.of-link");
