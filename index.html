@@ -534,10 +534,13 @@ function addProducts(list){
 function fillStrip(){
   const st=$("#strip"); if(!st) return;
   st.innerHTML="";
-  PRODUCTS.filter(p=>p.img).slice(0,6).forEach(p=>{
+  [...document.querySelectorAll("#products li.card")].slice(0,6).forEach(c=>{
+    const img=c.querySelector(".photo img"); if(!img) return;
+    const pr=c.querySelector(".price");
     const a=document.createElement("a");
-    a.href="#products"; a.onclick=e=>{e.preventDefault(); openSheet(p);};
-    a.innerHTML=`<img src="${p.img}" alt="${p.name}" loading="lazy"><b>${money(p.price)}</b>`;
+    a.href="#products";
+    a.onclick=e=>{e.preventDefault(); c.click();};
+    a.innerHTML=`<img src="${img.getAttribute("src")}" alt="" loading="lazy"><b>${pr?pr.textContent.trim():""}</b>`;
     st.append(a);
   });
 }
