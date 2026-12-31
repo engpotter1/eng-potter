@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Disallow: /hq-4f7a9c.html

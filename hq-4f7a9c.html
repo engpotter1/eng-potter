@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0A0A0C">
+<title>لوحة Eng Potter</title>
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0A0C;--card:#141419;--card2:#191920;--ink:#F2EADA;--ink-soft:#E4D9C6;
+    --muted:#A79A85;--gold:#D9B166;--gold-bright:#F0D49A;--line:rgba(217,177,102,.16);--line2:rgba(217,177,102,.32);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background-color:var(--bg);color:var(--ink);
+    font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.7;
+    background-image:radial-gradient(680px 420px at 88% -10%, rgba(217,177,102,.15), transparent 70%);
+    background-repeat:no-repeat;min-height:100vh;
+  }
+  h1,h2,h3{margin:0;line-height:1.35;font-weight:700}
+  p{margin:0}
+  .latin{direction:ltr;unicode-bidi:isolate}
+  .wrap{max-width:1040px;margin-inline:auto;padding:18px 20px 40px}
+
+  /* gate */
+  #gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+  .gate-card{
+    width:100%;max-width:400px;background:var(--card);border:1px solid var(--line2);
+    border-radius:20px;padding:30px 24px;text-align:center;box-shadow:0 30px 60px -40px #000;
+  }
+  .gate-card img{width:64px;height:64px;border-radius:50%;box-shadow:0 0 0 1px rgba(217,177,102,.35);margin-bottom:16px}
+  .gate-card h1{font-size:20px;margin-bottom:6px}
+  .gate-card p{color:var(--muted);font-size:14px;margin-bottom:18px}
+  .field{
+    width:100%;background:#0F0F13;border:1px solid var(--line);border-radius:12px;color:var(--ink);
+    font:inherit;padding:13px 14px;text-align:center;letter-spacing:.08em;
+  }
+  .field:focus{outline:none;border-color:var(--line2)}
+  .gate-btn{
+    width:100%;margin-top:12px;padding:13px;border-radius:12px;border:0;cursor:pointer;
+    background:linear-gradient(180deg,#EDCF93,#C89B4C);color:#171008;font:inherit;font-weight:700;
+  }
+  .err{color:#E4856B;font-size:13.5px;margin-top:10px;min-height:18px}
+  .gate-note{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.6}
+
+  /* app */
+  #app{display:none}
+  #app.on{display:block}
+  .topbar{display:flex;align-items:center;gap:12px;justify-content:space-between;padding-block:6px 18px;border-bottom:1px solid var(--line);margin-bottom:20px}
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand img{width:42px;height:42px;border-radius:50%;box-shadow:0 0 0 1px rgba(217,177,102,.35)}
+  .brand-name{font-weight:700;font-size:17px}
+  .brand-sub{font-size:12px;color:var(--muted)}
+  .out{background:transparent;border:1px solid var(--line2);color:var(--gold-bright);border-radius:10px;padding:8px 14px;font:inherit;font-size:13.5px;cursor:pointer}
+  .notice{
+    background:rgba(217,177,102,.08);border:1px solid rgba(217,177,102,.28);border-radius:14px;
+    padding:12px 14px;font-size:13.5px;color:var(--ink-soft);margin-bottom:18px;
+  }
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+  @media(min-width:760px){.kpis{grid-template-columns:repeat(4,1fr)}}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .kpi .lab{font-size:13px;color:var(--muted)}
+  .kpi .val{font-size:26px;font-weight:700;color:var(--gold-bright);margin-top:4px;font-variant-numeric:tabular-nums}
+  .kpi .val small{font-size:13px;color:var(--muted);font-weight:600;margin-inline-start:4px}
+  .cols{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:860px){.cols{grid-template-columns:1fr 1fr}}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+  .panel h2{font-size:17px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .panel h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}
+  .empty{border:1px dashed rgba(217,177,102,.24);border-radius:12px;padding:18px;text-align:center;color:var(--muted);font-size:14px}
+  .task{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px dashed rgba(217,177,102,.14);font-size:14.5px}
+  .task:last-child{border-bottom:0}
+  .task .t{flex:1;color:var(--ink-soft)}
+  .chip{font-size:11.5px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap}
+  .chip.done{background:rgba(120,200,140,.12);color:#8FD3A4;border:1px solid rgba(120,200,140,.28)}
+  .chip.wait{background:rgba(217,177,102,.12);color:var(--gold-bright);border:1px solid rgba(217,177,102,.3)}
+  .money{display:grid;gap:10px;margin-top:6px}
+  .money div{display:flex;justify-content:space-between;font-size:14.5px;color:var(--ink-soft);border-bottom:1px dashed rgba(217,177,102,.14);padding-bottom:8px}
+  .money div:last-child{border-bottom:0}
+  .money b{color:var(--gold-bright);font-variant-numeric:tabular-nums}
+  .rates{margin-top:14px;font-size:13px;color:var(--muted);line-height:1.9}
+  .foot{margin-top:22px;font-size:12.5px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+
+<section id="gate">
+  <form class="gate-card" id="gateForm" autocomplete="off">
+    <img src="logo.jpg" alt="Eng Potter">
+    <h1>لوحة Eng Potter</h1>
+    <p>الصفحة دي محتاجة كلمة سر.</p>
+    <input class="field" id="pw" type="password" inputmode="text" placeholder="كلمة السر" aria-label="كلمة السر" autocomplete="current-password">
+    <button class="gate-btn" type="submit">دخول</button>
+    <div class="err" id="err" role="alert"></div>
+    <p class="gate-note">قفل بسيط للتسهيل، مش تأمين حقيقي: الصفحة ملف ثابت، وأي حد يعرف الرابط ويقرأ مصدرها يقدر يشوف المحتوى.</p>
+  </form>
+</section>
+
+<div id="app">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <img src="logo.jpg" alt="">
+        <div>
+          <div class="brand-name"><span class="latin">Eng Potter</span> — لوحة النظام</div>
+          <div class="brand-sub">نظام داخلي · مش جزء من المتجر</div>
+        </div>
+      </div>
+      <button class="out" id="logout" type="button">خروج</button>
+    </div>
+
+    <div class="notice">
+      القفل هنا للتسهيل مش تأمين حقيقي. مفيش على الصفحة أرقام كروت ولا باسوردات ولا مستندات شخصية — بس طلبات ومنتجات ومبالغ.
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="lab">الطلبات</div><div class="val">0</div></div>
+      <div class="kpi"><div class="lab">الإيرادات</div><div class="val">0 <small>ج.م</small></div></div>
+      <div class="kpi"><div class="lab">المنتجات</div><div class="val">0</div></div>
+      <div class="kpi"><div class="lab">مهام جارية</div><div class="val">2</div></div>
+    </div>
+
+    <div class="cols">
+      <div class="panel">
+        <h2><span class="dot"></span>الطلبات</h2>
+        <div class="empty">مفيش طلبات لسه. أول ما حد يطلب خدمة، الطلب هيتسجل هنا بالخدمة والسعر.</div>
+      </div>
+      <div class="panel">
+        <h2><span class="dot"></span>المنتجات</h2>
+        <div class="empty">الكتالوج مش مفتوح لسه (حساب تاجر). أول ما يفتح، المنتجات وأسعارها هتظهر هنا.</div>
+      </div>
+    </div>
+
+    <div class="cols" style="margin-top:14px">
+      <div class="panel">
+        <h2><span class="dot"></span>المال</h2>
+        <div class="money">
+          <div><span>إجمالي الإيرادات</span><b>0 ج.م</b></div>
+          <div><span>المحصّل</span><b>0 ج.م</b></div>
+          <div><span>قيد التحصيل</span><b>0 ج.م</b></div>
+        </div>
+        <div class="rates">
+          الأسعار المعتمدة: ترجمة 150 ج.م / 1000 كلمة (75 لأقل من 500) · مراجعة 30 / صفحة · وصف منتج 40 · سيرة ذاتية 150 · إكسل 350 (550 بتقرير) · بايثون 500 · تصميم 100 للبوست (250 لـ3) · لوجو 300.
+        </div>
+      </div>
+      <div class="panel">
+        <h2><span class="dot"></span>مهام جارية</h2>
+        <div class="task"><span class="t">المتجر منشور على استضافة مجانية</span><span class="chip done">تم</span></div>
+        <div class="task"><span class="t">اللوجو اتركب على المتجر والأيقونة</span><span class="chip done">تم</span></div>
+        <div class="task"><span class="t">رقم واتساب المتجر — مستني الرقم</span><span class="chip wait">مستني</span></div>
+        <div class="task"><span class="t">حساب تاجر لفتح كتالوج المنتجات</span><span class="chip wait">مستني</span></div>
+      </div>
+    </div>
+
+    <div class="foot">ملف ثابت — التحديث يدوي. آخر تحديث: 31 ديسمبر 2026.</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var HASH = "976920828a4ac35224663357d79345de24cb06e74ada99b7bb590f82a3fdf15c";
+  var KEY = "ep-panel";
+  var gate = document.getElementById('gate');
+  var app = document.getElementById('app');
+  var err = document.getElementById('err');
+  var pw = document.getElementById('pw');
+
+  function open() { gate.style.display = 'none'; app.classList.add('on'); }
+  function close() { sessionStorage.removeItem(KEY); app.classList.remove('on'); gate.style.display = 'flex'; pw.value = ''; }
+
+  async function sha256(text) {
+    if (!window.crypto || !crypto.subtle) return null;
+    var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+      return b.toString(16).padStart(2, '0');
+    }).join('');
+  }
+
+  if (sessionStorage.getItem(KEY) === HASH) { open(); }
+
+  document.getElementById('gateForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    err.textContent = '';
+    var got = await sha256(pw.value.trim());
+    if (got === null) { err.textContent = 'افتح الصفحة من الرابط بتاعها على الإنترنت.'; return; }
+    if (got === HASH) { sessionStorage.setItem(KEY, HASH); open(); }
+    else { err.textContent = 'كلمة السر غلط.'; pw.select(); }
+  });
+
+  document.getElementById('logout').addEventListener('click', close);
+})();
+</script>
+</body>
+</html>
