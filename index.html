@@ -330,7 +330,7 @@ if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: red
 }
 /* ---------- تفاصيل المنتج ---------- */
 const sheet=$("#sheet");
-let cur=null, qty=1;
+let cur=null, qty=1, pushed=false;
 function waOrder(it,n){
   const m=`السلام عليكم، عايز أطلب: ${it.name} — الكمية: ${n} — الإجمالي: ${money(it.price*n)}`;
   return `https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
@@ -361,12 +361,17 @@ function openSheet(it){
   th.hidden = imgs.length<2;
   renderSheet();
   sheet.hidden=false; document.body.style.overflow="hidden";
+  if(!pushed){ pushed=true; history.pushState({ep:"sheet"},""); }
   $("#sh-x").focus();
 }
-function closeSheet(){sheet.hidden=true; document.body.style.overflow=""; cur=null;}
-$("#sh-x").onclick=closeSheet;
+function closeSheet(fromHistory){
+  sheet.hidden=true; document.body.style.overflow=""; cur=null;
+  if(!fromHistory && pushed){ pushed=false; history.back(); }
+}
+$("#sh-x").onclick=()=>closeSheet();
 sheet.addEventListener("click",e=>{if(e.target===sheet)closeSheet();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!sheet.hidden)closeSheet();});
+window.addEventListener("popstate",()=>{ if(pushed){ pushed=false; closeSheet(true); } });
 $("#sh-minus").onclick=()=>{qty=Math.max(1,qty-1); renderSheet();};
 $("#sh-plus").onclick=()=>{qty=Math.min(99,qty+1); renderSheet();};
 
