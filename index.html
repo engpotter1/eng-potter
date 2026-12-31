@@ -270,6 +270,8 @@ main section{background:transparent}
 /* ---------- شاشة الطلب ---------- */
 .of-top{display:none}
 body.order-open{overflow:hidden}
+body.order-open main{position:relative;z-index:200}
+body.order-open .topbar{visibility:hidden}
 body.order-open #order{position:fixed;inset:0;z-index:90;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg);margin:0;padding:0 0 var(--s5)}
 body.order-open #order #ho{display:none}
 body.order-open .of-top{display:flex;align-items:center;gap:var(--s2);position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:10px var(--s3);margin-bottom:var(--s3)}
