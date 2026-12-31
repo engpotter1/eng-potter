@@ -236,6 +236,16 @@ footer a.num{font-size:var(--t-xl);margin-block:var(--s2)}
 .topbar.compact header .logo{width:30px;height:30px}
 .topbar.compact .brand h1{font-size:.86rem}
 .topbar.compact .chips{padding-top:6px}
+
+body{background:
+  radial-gradient(900px 420px at 50% -8%, #fdf8ea 0%, rgba(253,248,234,0) 60%),
+  radial-gradient(700px 500px at 100% 100%, #f2f4f8 0%, rgba(242,244,248,0) 65%),
+  #f6f6f8;
+  background-attachment:fixed;
+  background-repeat:no-repeat}
+main section{background:transparent}
+.card,.dig{box-shadow:0 1px 2px #0000000a,0 6px 18px #00000006}
+.topbar,.trust{backdrop-filter:saturate(1.1)}
 </style>
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon-180.png">
@@ -430,18 +440,47 @@ const ART = {
 
 const $ = s => document.querySelector(s);
 const money = n => n.toLocaleString("en-US") + " ج.م";
-const norm = s => s.toLowerCase()
-  .replace(/[\u064B-\u065F\u0670\u0640]/g,"")
+const norm = s => (s||"").toLowerCase()
+  .replace(/[\u064B-\u065F\u0670\u0640\u06D6-\u06ED]/g,"")
   .replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي")
   .replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/ء/g,"")
   .replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))
+  .replace(/[^\p{L}\p{N}\s]/gu," ")
   .replace(/\s+/g," ").trim();
+
+const SYN=[["غساله","غسالة","washer","washing"],["مكنسه","مكنسة","شفاطه","شفاطة","شفاط","vacuum","hoover"],
+  ["سماعه","سماعة","سماعات","هيدفون","ايربودز","ايربود","headphones","headphone","earbuds"],
+  ["مكواه","مكواة","حديد","iron","steamer"],["دفايه","دفاية","سخان","heater"],
+  ["شنطه","شنطة","حقيبه","حقيبة","bag"],["عبايه","عباية","abaya"],["ساعه","ساعة","واتش","watch"],
+  ["مكبر","سبيكر","speaker"],["خلاط","blender"],["باور","باوربانك","powerbank","power"],
+  ["منيو","قائمه","قائمة","menu"],["سيره","سيرة","cv","resume"],["تصميم","design"],["ترجمه","ترجمة","translation"]];
+const SYNMAP={};
+SYN.forEach(g=>{const n=g.map(norm); n.forEach(w=>{SYNMAP[w]=n;});});
+function tokens(v){
+  return norm(v).split(" ").filter(Boolean).map(w=>w.length>3&&w.startsWith("ال")?w.slice(2):w);
+}
+function scoreItem(it,tk){
+  let score=0;
+  for(const t of tk){
+    const alts=SYNMAP[t]||[t];
+    let best=0;
+    for(const a of alts){
+      if(it.thay.includes(a)) best=Math.max(best,5);
+      else if(it.chay.includes(a)) best=Math.max(best,3);
+      else if(it.dhay.includes(a)) best=Math.max(best,1);
+    }
+    if(!best) return -1;
+    score+=best;
+  }
+  return score;
+}
 
 const items = [
     ...SERVICES.map(p=>({name:p[0],price:p[1],cat:p[2],art:p[3],keys:p[4],unit:p[5],type:"services"}))
 ];
 items.forEach((it,i)=>{
-  it.hay = norm(`${it.name} ${CATS[it.cat]} ${it.keys}`);
+  it.thay = norm(it.name); it.chay = norm(CATS[it.cat]||""); it.dhay = norm(it.keys||"");
+  it.hay = `${it.thay} ${it.chay} ${it.dhay}`;
   const msg = `السلام عليكم، عايز أطلب: ${it.name} — ${money(it.price)}${it.unit?" "+it.unit:""}`;
   const li = document.createElement("li");
   li.className = "card"; li.id = "i"+i;
@@ -480,14 +519,23 @@ const q = $("#q"), results = $("#results");
 });
 
 function matches(){
-  const words = norm(q.value).split(" ").filter(Boolean)
-    .map(w=>w.length>3 && w.startsWith("ال") ? w.slice(2) : w);
-  return items.filter(it=>(cat<0||it.cat===cat) && words.every(w=>it.hay.includes(w)));
+  const pool = items.filter(it=>cat<0||it.cat===cat);
+  const tk = tokens(q.value);
+  if(!tk.length) return pool;
+  return pool.map(it=>({it,s:scoreItem(it,tk)})).filter(x=>x.s>=0)
+    .sort((a,b)=>b.s-a.s).map(x=>x.it);
 }
 function apply(){
   const found = matches();
-  items.forEach(it=>{it.el.hidden=!found.includes(it); if(q.value) it.el.classList.remove("pre");});
-  ["products","services"].forEach(t=>$("#"+t).hidden=!found.some(i=>i.type===t));
+  const keep = new Set(found);
+  items.forEach(it=>{it.el.hidden=!keep.has(it); if(q.value) it.el.classList.remove("pre");});
+  const searching = !!q.value.trim();
+  ["products","services"].forEach(t=>{
+    const sec=$("#"+t), grid=sec.querySelector(".grid");
+    const list = searching ? found.filter(i=>i.type===t) : items.filter(i=>i.type===t);
+    list.forEach(i=>grid.append(i.el));
+    sec.hidden = !found.some(i=>i.type===t);
+  });
   $("#empty").hidden = found.length>0;
   return found;
 }
@@ -497,7 +545,7 @@ function showResults(){
   results.hidden = !typing;
   if(!typing){$("#live").textContent="";return;}
   results.innerHTML = found.length ? "" : '<li class="none">لا توجد نتائج</li>';
-  found.forEach(it=>{
+  found.slice(0,6).forEach(it=>{
     const li=document.createElement("li"), b=document.createElement("button");
     b.type="button";
     b.innerHTML=`<span>${it.name}</span><b>${money(it.price)}</b>`;
@@ -605,7 +653,8 @@ function addProducts(list){
   list.forEach(p=>{
     const it={name:p.title,price:p.price,cat:CATS.indexOf(p.category),art:null,keys:p.keys||"",
       img:(p.images&&p.images[0])||null,imgs:p.images||[],desc:p.desc||"",sizes:p.sizes||[],platform:p.platform||"",ship:p.ship||"",ret:p.ret||"",type:"products"};
-    it.hay=norm(`${it.name} ${CATS[it.cat]||""} ${it.keys} ${it.platform}`);
+    it.thay=norm(it.name); it.chay=norm(CATS[it.cat]||""); it.dhay=norm(`${it.keys||""} ${it.desc||""}`);
+    it.hay=`${it.thay} ${it.chay} ${it.dhay}`;
     const li=document.createElement("li");
     li.className="card"; li.dataset.open="1"; li.tabIndex=0;
     li.innerHTML=cardHTML(it);
