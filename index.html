@@ -118,6 +118,10 @@ footer p{color:var(--mute)}
 .sheet .order{margin-top:16px;min-height:52px}
 .plat{font-size:.72rem;font-weight:700;color:#7a5f12;background:#fbf4dd;border:1px solid #e8dbaa;border-radius:999px;padding:2px 9px;display:inline-block;margin-top:6px}
 .sheet .plat{margin-top:10px}
+.sizes{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.sizes[hidden]{display:none}
+.sizes button{min-width:52px;height:42px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-family:var(--head);font-weight:700}
+.sizes button[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold);background:#fdf8e8}
 </style>
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon-180.png">
@@ -165,6 +169,7 @@ footer p{color:var(--mute)}
 <span class="plat" id="sh-plat"></span>
 <p class="desc" id="sh-desc"></p>
 <p class="price" id="sh-price"></p>
+<div class="sizes" id="sh-sizes" hidden></div>
 <div class="qty"><button id="sh-minus" type="button" aria-label="تقليل الكمية">−</button><span id="sh-n">1</span><button id="sh-plus" type="button" aria-label="زيادة الكمية">+</button></div>
 <p class="total" id="sh-total"></p>
 <a class="order" id="sh-order" target="_blank" rel="noopener">اطلب على واتساب</a>
@@ -172,7 +177,7 @@ footer p{color:var(--mute)}
 
 <footer><div class="wrap">
 <h2>تواصل معانا</h2>
-<a class="num" href="https://wa.me/201037731767" target="_blank" rel="noopener" dir="ltr">+20 101 395 5716</a>
+<a class="num" href="https://wa.me/201037731767" target="_blank" rel="noopener" dir="ltr">+20 103 773 1767</a>
 <p>واتساب · الدفع عند الاستلام للمنتجات · توصيل 2-5 أيام</p>
 </div></footer>
 
@@ -325,9 +330,10 @@ if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: red
 }
 /* ---------- تفاصيل المنتج ---------- */
 const sheet=$("#sheet");
-let cur=null, qty=1, pushed=false;
+let cur=null, qty=1, pushed=false, size=null;
 function waOrder(it,n){
-  const m=`السلام عليكم، عايز أطلب: ${it.name} — الكمية: ${n} — الإجمالي: ${money(it.price*n)}`;
+  const sz=size?` — المقاس: ${size}`:"";
+  const m=`السلام عليكم، عايز أطلب: ${it.name}${sz} — الكمية: ${n} — الإجمالي: ${money(it.price*n)}`;
   return `https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
 }
 function renderSheet(){
@@ -355,6 +361,17 @@ function openSheet(it){
     th.append(b);
   });
   th.hidden = imgs.length<2;
+  const sz=$("#sh-sizes"); sz.innerHTML=""; size=null;
+  if(it.sizes&&it.sizes.length){
+    sz.hidden=false;
+    it.sizes.forEach((v,i)=>{
+      const b=document.createElement("button"); b.type="button"; b.textContent=v;
+      b.setAttribute("aria-pressed",i===0);
+      b.onclick=()=>{size=v; [...sz.children].forEach(x=>x.setAttribute("aria-pressed",x===b)); renderSheet();};
+      sz.append(b);
+      if(i===0) size=v;
+    });
+  } else { sz.hidden=true; }
   renderSheet();
   sheet.hidden=false; document.body.style.overflow="hidden";
   if(!pushed){ pushed=true; history.pushState({ep:"sheet"},""); }
@@ -384,7 +401,7 @@ function cardHTML(it){
 function addProducts(list){
   list.forEach(p=>{
     const it={name:p.title,price:p.price,cat:CATS.indexOf(p.category),art:null,keys:p.keys||"",
-      img:(p.images&&p.images[0])||null,imgs:p.images||[],desc:p.desc||"",platform:p.platform||"",type:"products"};
+      img:(p.images&&p.images[0])||null,imgs:p.images||[],desc:p.desc||"",sizes:p.sizes||[],platform:p.platform||"",type:"products"};
     it.hay=norm(`${it.name} ${CATS[it.cat]||""} ${it.keys} ${it.platform}`);
     const li=document.createElement("li");
     li.className="card"; li.dataset.open="1"; li.tabIndex=0;
