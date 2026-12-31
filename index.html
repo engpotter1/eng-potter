@@ -146,6 +146,14 @@ footer p{color:var(--mute)}
 .dig-pay ul{font-size:.88rem;color:var(--mute);padding-inline-start:18px;list-style:disc;display:grid;gap:6px}
 .dig-pay b{color:var(--ink)}
 .dig-note{margin-top:14px;font-size:.82rem;border:1px dashed var(--gold);border-radius:10px;padding:8px 12px}
+
+.ship{font-size:.76rem;color:#7a5f12;background:#fbf4dd;border:1px solid #e8dbaa;border-radius:8px;padding:3px 8px;margin-top:8px}
+.ret{font-size:.72rem;color:var(--mute);margin-top:4px}
+.strip{display:flex;gap:10px;overflow-x:auto;padding:14px 0 4px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip a{flex:none;width:118px;scroll-snap-align:start;border:1px solid var(--line);border-radius:12px;padding:6px;background:#fff;text-align:center}
+.strip img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:8px;background:#fff}
+.strip b{display:block;font:800 .8rem var(--head);margin-top:4px}
 </style>
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon-180.png">
@@ -177,7 +185,10 @@ footer p{color:var(--mute)}
 </div></div>
 
 <main class="wrap">
-<div class="hero"><h2>اطلب خدمتك أو منتجك في رسالة</h2><p>اختار، دوس «اطلب»، ونكمّل معاك على واتساب.</p><p class="note" id="note" hidden>الأسعار المعروضة تجريبية، أكّد السعر على واتساب.</p></div>
+<div class="hero"><h2>منتجات بتوصلك لباب البيت</h2><p>الدفع عند الاستلام · توصيل لكل المحافظات.</p>
+<div class="strip" id="strip" aria-label="أول المنتجات"></div><p class="note" id="note" hidden>الأسعار المعروضة تجريبية، أكّد السعر على واتساب.</p></div>
+<section id="products" aria-labelledby="hp"><h2 class="title" id="hp">المنتجات</h2><ul class="grid"></ul></section>
+<section id="services" aria-labelledby="hs"><h2 class="title" id="hs">الخدمات</h2><ul class="grid"></ul></section>
 <section id="digital" aria-labelledby="hd">
 <div class="dig-head"><h2 class="title" id="hd">منتجات رقمية</h2><span class="badge">تسليم فوري</span></div>
 <p class="dig-sub">ملفات جاهزة للاستخدام (Word و Excel و PDF) — من غير شحن ولا انتظار.</p>
@@ -264,8 +275,6 @@ footer p{color:var(--mute)}
 <p class="dig-note">خدمة إضافية: لو العميل مش عارف يكتب الـ CV بنفسه، نعمله CV كامل ببياناته + مراجعة قبل التسليم — ١٠٠ ج.م فوق سعر الحزمة، التسليم في ٤٨ ساعة.</p>
 </div>
 </section>
-<section id="products" aria-labelledby="hp"><h2 class="title" id="hp">المنتجات</h2><ul class="grid"></ul></section>
-<section id="services" aria-labelledby="hs"><h2 class="title" id="hs">الخدمات</h2><ul class="grid"></ul></section>
 <div class="empty" id="empty" hidden><strong>لا توجد نتائج</strong>جرّب كلمة تانية، أو ابعتلنا على <a href="https://wa.me/201037731767" target="_blank" rel="noopener"><u>واتساب</u></a>.</div>
 <noscript><p class="empty">لعرض المنتجات فعّل JavaScript، أو كلّمنا على <a href="https://wa.me/201037731767">واتساب</a>.</p></noscript>
 </main>
@@ -354,7 +363,7 @@ items.forEach((it,i)=>{
   li.className = "card"; li.id = "i"+i;
   li.innerHTML = `<div class="photo">${it.img?`<img src="${it.img}" alt="${it.name}" loading="lazy">`:`<svg viewBox="0 0 100 100" role="img" aria-label="رسم توضيحي: ${it.name}">${ART[it.art]}</svg>`}</div>
   <h3>${it.name}</h3>
-  ${it.platform?`<span class="plat">${it.platform}</span>`:""}
+  ${it.ship?`<p class="ship">${it.ship}</p>`:""}${it.ret?`<p class="ret">${it.ret}</p>`:""}
   <p class="price">${money(it.price)}${it.unit?`<small>${it.unit}</small>`:""}</p>
   <p class="avail">الطلب على واتساب</p>
   <p class="meta">${it.type==="products"?"<span>الدفع عند الاستلام ·</span> <span>توصيل لكل المحافظات</span>":"<span>خدمة رقمية ·</span> <span>التفاصيل على واتساب</span>"}</p>
@@ -449,7 +458,7 @@ function waOrder(it,n){
 function renderSheet(){
   if(!cur) return;
   $("#sh-title").textContent=cur.name;
-  const pl=$("#sh-plat"); pl.textContent=cur.platform||""; pl.hidden=!cur.platform;
+  const pl=$("#sh-plat"); pl.textContent=cur.ship?cur.ship:"شحن من المورد"; pl.hidden=false;
   $("#sh-desc").textContent=cur.desc||"";
   $("#sh-price").textContent=money(cur.price);
   $("#sh-n").textContent=qty;
@@ -502,7 +511,7 @@ $("#sh-plus").onclick=()=>{qty=Math.min(99,qty+1); renderSheet();};
 function cardHTML(it){
   return `<div class="photo">${it.img?`<img src="${it.img}" alt="${it.name}" loading="lazy">`:`<svg viewBox="0 0 100 100" role="img" aria-label="${it.name}">${ART[it.art]||""}</svg>`}</div>
   <h3>${it.name}</h3>
-  ${it.platform?`<span class="plat">${it.platform}</span>`:""}
+  ${it.ship?`<p class="ship">${it.ship}</p>`:""}${it.ret?`<p class="ret">${it.ret}</p>`:""}
   <p class="price">${money(it.price)}${it.unit?`<small>${it.unit}</small>`:""}</p>
   <p class="avail">الطلب على واتساب</p>
   <p class="meta"><span>الدفع عند الاستلام ·</span> <span>توصيل لكل المحافظات</span></p>
@@ -511,7 +520,7 @@ function cardHTML(it){
 function addProducts(list){
   list.forEach(p=>{
     const it={name:p.title,price:p.price,cat:CATS.indexOf(p.category),art:null,keys:p.keys||"",
-      img:(p.images&&p.images[0])||null,imgs:p.images||[],desc:p.desc||"",sizes:p.sizes||[],platform:p.platform||"",type:"products"};
+      img:(p.images&&p.images[0])||null,imgs:p.images||[],desc:p.desc||"",sizes:p.sizes||[],platform:p.platform||"",ship:p.ship||"",ret:p.ret||"",type:"products"};
     it.hay=norm(`${it.name} ${CATS[it.cat]||""} ${it.keys} ${it.platform}`);
     const li=document.createElement("li");
     li.className="card"; li.dataset.open="1"; li.tabIndex=0;
@@ -522,11 +531,21 @@ function addProducts(list){
   });
   apply();
 }
-const FALLBACK=[{"id": "taager-earbuds", "platform": "Taager", "title": "سماعة Anker Soundcore R50i", "price": 749, "category": "سماعات وصوتيات", "desc": "سماعة بلوتوث لاسلكية بعلبة شحن، صوت نقي واستخدام مريح طول اليوم.", "keys": "سماعه سماعات انكر anker soundcore r50i ايربودز بلوتوث earbuds", "images": ["earbuds.jpg", "earbuds-2.jpg", "earbuds-3.jpg", "earbuds-4.jpg", "earbuds-5.jpg", "earbuds-6.jpg"]}, {"id": "taager-steamer", "platform": "Taager", "title": "مكواة بخار عمودية محمولة", "price": 750, "category": "أجهزة منزلية", "desc": "مكواة بخار عمودية محمولة، تكوي من غير طاولة كوي ومناسبة للسفر.", "keys": "مكواه بخار عموديه ملابس steamer iron كوي", "images": ["steamer.jpg", "steamer-2.jpg", "steamer-3.jpg", "steamer-4.jpg"]}, {"id": "taager-led", "platform": "Taager", "title": "شبكة إضاءة LED 2×2 متر", "price": 450, "category": "إضاءة", "desc": "شبكة إضاءة LED مقاس 2×2 متر، للزينة والمناسبات.", "keys": "شبكه اضائه led لمبه نور زينه light net", "images": ["led.jpg", "led-2.jpg", "led-3.jpg", "led-4.jpg"]}, {"id": "taager-hotbrush", "platform": "Taager", "title": "الفرشة الحرارية الدوارة", "price": 900, "category": "شعر وتجميل", "desc": "فرشاة تصفيف حرارية دوارة، 3 مستويات حرارة، وسلك دوّار 360°.", "keys": "فرشه حراريه دواره hot air brush شعر تصفيف", "images": ["hotbrush.jpg", "hotbrush-2.jpg", "hotbrush-3.jpg", "hotbrush-4.jpg", "hotbrush-5.jpg"]}, {"id": "taager-heater", "platform": "Taager", "title": "دفاية محمولة 1500 واط", "price": 700, "category": "أجهزة منزلية", "desc": "دفاية محمولة بقوة 1500 واط، مناسبة للغرفة والمكتب.", "keys": "دفايه heater تدفئه شتاء 1500 واط محموله", "images": ["heater.jpg", "heater-2.jpg", "heater-3.jpg", "heater-4.jpg"]}, {"id": "taager-onestep", "platform": "Taager", "title": "فرشاة وان ستيب الأصلية", "price": 370, "category": "شعر وتجميل", "desc": "فرشاة وان ستيب بثلاثة أوضاع حرارة وسرعة، وسلك دوّار 1.5 متر.", "keys": "فرشاه وان ستيب one step hair brush شعر", "images": ["onestep.jpg", "onestep-2.jpg", "onestep-3.jpg", "onestep-4.jpg", "onestep-5.jpg"]}, {"id": "taager-projector", "platform": "Taager", "title": "جهاز عرض فيديو واي فاي LED", "price": 2300, "category": "إلكترونيات", "desc": "جهاز عرض LED واي فاي مع ريموت، يتوصل بالموبايل ويتعرض على الحائط.", "keys": "بروجيكتور projector جهاز عرض واي فاي led سينما", "images": ["projector.jpg", "projector-2.jpg", "projector-3.jpg", "projector-4.jpg", "projector-5.jpg"]}];
+function fillStrip(){
+  const st=$("#strip"); if(!st) return;
+  st.innerHTML="";
+  PRODUCTS.filter(p=>p.img).slice(0,6).forEach(p=>{
+    const a=document.createElement("a");
+    a.href="#products"; a.onclick=e=>{e.preventDefault(); openSheet(p);};
+    a.innerHTML=`<img src="${p.img}" alt="${p.name}" loading="lazy"><b>${money(p.price)}</b>`;
+    st.append(a);
+  });
+}
+const FALLBACK=[{"id": "taager-earbuds", "title": "سماعة Anker Soundcore R50i", "price": 749, "category": "سماعات وصوتيات", "desc": "سماعة بلوتوث لاسلكية بعلبة شحن، صوت نقي واستخدام مريح طول اليوم.", "keys": "سماعه سماعات انكر anker soundcore r50i ايربودز بلوتوث earbuds", "images": ["earbuds.jpg", "earbuds-2.jpg", "earbuds-3.jpg", "earbuds-4.jpg", "earbuds-5.jpg", "earbuds-6.jpg"]}, {"id": "taager-steamer", "title": "مكواة بخار عمودية محمولة", "price": 750, "category": "أجهزة منزلية", "desc": "مكواة بخار عمودية محمولة، تكوي من غير طاولة كوي ومناسبة للسفر.", "keys": "مكواه بخار عموديه ملابس steamer iron كوي", "images": ["steamer.jpg", "steamer-2.jpg", "steamer-3.jpg", "steamer-4.jpg"]}, {"id": "taager-led", "title": "شبكة إضاءة LED 2×2 متر", "price": 450, "category": "إضاءة", "desc": "شبكة إضاءة LED مقاس 2×2 متر، للزينة والمناسبات.", "keys": "شبكه اضائه led لمبه نور زينه light net", "images": ["led.jpg", "led-2.jpg", "led-3.jpg", "led-4.jpg"]}, {"id": "taager-hotbrush", "title": "الفرشة الحرارية الدوارة", "price": 900, "category": "شعر وتجميل", "desc": "فرشاة تصفيف حرارية دوارة، 3 مستويات حرارة، وسلك دوّار 360°.", "keys": "فرشه حراريه دواره hot air brush شعر تصفيف", "images": ["hotbrush.jpg", "hotbrush-2.jpg", "hotbrush-3.jpg", "hotbrush-4.jpg", "hotbrush-5.jpg"]}, {"id": "taager-heater", "title": "دفاية محمولة 1500 واط", "price": 700, "category": "أجهزة منزلية", "desc": "دفاية محمولة بقوة 1500 واط، مناسبة للغرفة والمكتب.", "keys": "دفايه heater تدفئه شتاء 1500 واط محموله", "images": ["heater.jpg", "heater-2.jpg", "heater-3.jpg", "heater-4.jpg"]}, {"id": "taager-onestep", "title": "فرشاة وان ستيب الأصلية", "price": 370, "category": "شعر وتجميل", "desc": "فرشاة وان ستيب بثلاثة أوضاع حرارة وسرعة، وسلك دوّار 1.5 متر.", "keys": "فرشاه وان ستيب one step hair brush شعر", "images": ["onestep.jpg", "onestep-2.jpg", "onestep-3.jpg", "onestep-4.jpg", "onestep-5.jpg"]}, {"id": "taager-projector", "title": "جهاز عرض فيديو واي فاي LED", "price": 2300, "category": "إلكترونيات", "desc": "جهاز عرض LED واي فاي مع ريموت، يتوصل بالموبايل ويتعرض على الحائط.", "keys": "بروجيكتور projector جهاز عرض واي فاي led سينما", "images": ["projector.jpg", "projector-2.jpg", "projector-3.jpg", "projector-4.jpg", "projector-5.jpg"]}];
 fetch("products.json",{cache:"no-store"})
   .then(r=>{ if(!r.ok) throw 0; return r.json(); })
-  .then(d=>{ addProducts((d&&d.products&&d.products.length)?d.products:FALLBACK); })
-  .catch(()=>{ addProducts(FALLBACK); });
+  .then(d=>{ addProducts((d&&d.products&&d.products.length)?d.products:FALLBACK); fillStrip(); })
+  .catch(()=>{ addProducts(FALLBACK); fillStrip(); });
 
 </script>
 </body>
