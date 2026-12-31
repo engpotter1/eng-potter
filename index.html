@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eng Potter — خدمات ترجمة وتصميم وبرمجة</title>
+<meta name="description" content="خدمات ترجمة إنجليزي وعربي، تصميم بوستات ولوجوهات، إكسل وتحليل بيانات، سكربتات بايثون، وكتابة سيرة ذاتية. أسعار واضحة بالجنيه المصري.">
+<meta name="theme-color" content="#FBF5EC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23B9552A'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial,sans-serif' font-size='26' font-weight='bold' fill='%23FFF7EE' text-anchor='middle'%3EEP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF5EC;
+    --cream-deep:#F4E9DA;
+    --ink:#2A211B;
+    --muted:#6E6055;
+    --accent:#B9552A;
+    --accent-dark:#96431F;
+    --accent-soft:#F6E3D5;
+    --card:#FFFDFA;
+    --line:#EADCCB;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(66,45,28,.05), 0 10px 24px -18px rgba(66,45,28,.35);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:17px;
+    line-height:1.75;
+    overflow-x:hidden;
+    background-image:
+      radial-gradient(680px 420px at 88% -8%, rgba(185,85,42,.13), transparent 70%),
+      radial-gradient(520px 380px at 0% 6%, rgba(206,163,102,.16), transparent 72%);
+    background-repeat:no-repeat;
+  }
+  h1,h2,h3,h4{margin:0;line-height:1.35;font-weight:700;letter-spacing:0;text-wrap:balance}
+  p{margin:0}
+  a{color:inherit;text-decoration:none}
+  ul{margin:0;padding:0;list-style:none}
+  .wrap{width:100%;max-width:1040px;margin-inline:auto;padding-inline:20px}
+  .latin{font-family:"IBM Plex Sans Arabic",Arial,sans-serif;direction:ltr;unicode-bidi:isolate}
+
+  /* ---------- header ---------- */
+  .site-head{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,245,236,.88);
+    -webkit-backdrop-filter:saturate(150%) blur(10px);
+    backdrop-filter:saturate(150%) blur(10px);
+    border-bottom:1px solid rgba(234,220,203,.9);
+  }
+  .head-in{display:flex;align-items:center;gap:12px;min-height:66px;padding-block:10px;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:11px;min-width:0;flex:0 0 auto}
+  .mark{width:40px;height:40px;flex:0 0 auto;border-radius:12px;display:block}
+  .brand-text{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+  .brand-name{font-weight:700;font-size:17px;letter-spacing:.2px}
+  .brand-sub{font-size:12px;color:var(--muted);white-space:nowrap}
+  .head-nav{display:none;gap:4px}
+  .head-nav a{
+    font-size:15px;color:var(--muted);padding:8px 12px;border-radius:10px;font-weight:500;
+  }
+  .head-nav a:hover{background:var(--cream-deep);color:var(--ink)}
+  .head-cta{
+    font-size:14px;font-weight:600;color:var(--accent-dark);
+    border:1px solid var(--line);background:var(--card);padding:9px 15px;border-radius:999px;
+    white-space:nowrap;
+  }
+  @media(min-width:760px){
+    .head-nav{display:flex}
+    .head-cta{display:none}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{padding-block:52px 44px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;
+    color:var(--accent-dark);background:var(--accent-soft);
+    padding:7px 14px;border-radius:999px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .hero h1{
+    font-size:clamp(29px,7.4vw,52px);
+    margin-block:18px 14px;
+    letter-spacing:-.4px;
+    max-width:20ch;
+  }
+  .hero h1 em{font-style:normal;color:var(--accent-dark)}
+  .hero p.lead{font-size:clamp(16px,4.2vw,19px);color:var(--muted);max-width:46ch}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    padding:14px 24px;border-radius:14px;font-weight:600;font-size:16px;
+    border:1px solid transparent;transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--accent);color:#FFF8F2;box-shadow:0 10px 22px -14px rgba(185,85,42,.9)}
+  .btn-primary:hover{background:var(--accent-dark)}
+  .btn-ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{background:var(--cream-deep)}
+  .facts{
+    display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:32px;
+    font-size:14.5px;color:var(--muted);
+  }
+  .facts li{display:flex;align-items:center;gap:8px}
+  .facts svg{flex:0 0 auto;color:var(--accent)}
+
+  /* ---------- sections ---------- */
+  section{padding-block:46px;scroll-margin-top:84px}
+  .sec-head{max-width:60ch;margin-bottom:26px}
+  .sec-tag{font-size:13px;font-weight:600;color:var(--accent-dark);letter-spacing:.3px}
+  .sec-head h2{font-size:clamp(23px,5.4vw,33px);margin-block:6px 10px}
+  .sec-head p{color:var(--muted);font-size:16px}
+
+  /* what we do */
+  .do-grid{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:600px){.do-grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:920px){.do-grid{grid-template-columns:repeat(3,1fr)}}
+  .do-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 20px;box-shadow:var(--shadow);
+  }
+  .ico{
+    width:44px;height:44px;border-radius:13px;background:var(--accent-soft);color:var(--accent-dark);
+    display:flex;align-items:center;justify-content:center;margin-bottom:14px;
+  }
+  .do-card h3{font-size:18px;margin-bottom:6px}
+  .do-card p{color:var(--muted);font-size:15px;line-height:1.7}
+
+  /* prices */
+  .price-grid{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:560px){.price-grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:900px){.price-grid{grid-template-columns:repeat(4,1fr)}}
+  .price-card{
+    position:relative;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:15px 16px 13px;box-shadow:var(--shadow);
+    display:grid;grid-template-columns:1fr auto;grid-template-areas:"title price" "unit price" "note note";
+    align-items:center;gap:0 12px;
+  }
+  .price-card h3{grid-area:title;font-size:16px;font-weight:600;display:flex;align-items:center;gap:8px}
+  .price-card h3 svg{flex:0 0 auto;color:var(--accent);opacity:.9}
+  .price{
+    grid-area:price;font-size:25px;font-weight:700;color:var(--accent-dark);
+    font-variant-numeric:tabular-nums;letter-spacing:-.5px;line-height:1.2;margin:0;
+  }
+  .price small{font-size:13px;font-weight:600;color:var(--muted);margin-inline-start:4px;letter-spacing:0}
+  .unit{grid-area:unit;font-size:13px;color:var(--muted);margin-top:1px}
+  .note{
+    grid-area:note;margin-top:9px;padding-top:8px;border-top:1px dashed var(--line);
+    font-size:13px;color:var(--ink);background:transparent;
+  }
+  .note span{color:var(--muted)}
+  @media(min-width:900px){
+    .price-card{display:flex;flex-direction:column;align-items:stretch;padding:20px 18px 18px;gap:2px}
+    .price{font-size:30px;margin-top:12px}
+    .price small{font-size:14px;margin-inline-start:5px}
+    .unit{font-size:13.5px;margin-top:2px}
+    .note{margin-top:12px;padding-top:10px;font-size:13.5px}
+  }
+  .price-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px;font-size:13.5px;color:var(--muted)}
+
+  /* products */
+  .products-card{
+    background:linear-gradient(180deg,#FFFDFA 0%, #FDF7EF 100%);
+    border:1px solid var(--line);border-radius:22px;padding:26px 22px;box-shadow:var(--shadow);
+  }
+  .soon-chip{
+    display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;
+    background:#FFF1E2;color:var(--accent-dark);border:1px solid #F3DCC5;
+    padding:5px 12px;border-radius:999px;
+  }
+  .products-card h3{font-size:20px;margin-block:12px 6px}
+  .products-card p{color:var(--muted);font-size:15px;max-width:52ch}
+  .shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+  @media(min-width:620px){.shelf{gap:12px}}
+  .shelf-item{
+    background:#FFFDFA;border:1px dashed #E3D3C0;border-radius:16px;padding:10px;
+  }
+  .thumb{
+    height:64px;border-radius:11px;
+    background:
+      radial-gradient(120px 60px at 70% 20%, rgba(185,85,42,.10), transparent 70%),
+      linear-gradient(135deg,#F7EDE1,#EFE1D0);
+    display:flex;align-items:center;justify-content:center;color:#C0A78F;
+  }
+  .shelf-item .bar{height:7px;border-radius:6px;background:#EFE4D6;margin-top:9px}
+  .shelf-item .bar.short{width:50%;height:6px;background:#F3EADD;margin-top:6px}
+  @media(min-width:620px){
+    .shelf-item{padding:14px}
+    .thumb{height:104px}
+    .shelf-item .bar{height:9px;margin-top:12px}
+    .shelf-item .bar.short{height:8px;margin-top:8px}
+  }
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:820px){.contact-grid{grid-template-columns:1.05fr .95fr;align-items:stretch}}
+  .contact-copy{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 22px;box-shadow:var(--shadow)}
+  .contact-copy h3{font-size:21px;margin-bottom:8px}
+  .contact-copy p{color:var(--muted);font-size:15.5px;max-width:44ch}
+  .contact-copy ul{margin-top:18px;display:grid;gap:9px;font-size:15px;color:var(--ink)}
+  .contact-copy li{display:flex;align-items:flex-start;gap:9px}
+  .contact-copy li svg{flex:0 0 auto;margin-top:6px;color:var(--accent)}
+  .wa-card{
+    background:#1F2A24;color:#EAF3EC;border-radius:22px;padding:26px 22px;
+    display:flex;flex-direction:column;gap:6px;justify-content:center;
+    background-image:radial-gradient(260px 160px at 85% 0%, rgba(37,211,102,.22), transparent 70%);
+  }
+  .wa-top{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px}
+  .wa-number{
+    font-size:20px;font-weight:700;letter-spacing:.5px;margin-top:14px;color:#FFFFFF;
+    background:rgba(255,255,255,.09);border:1px dashed rgba(255,255,255,.28);
+    border-radius:12px;padding:12px 14px;text-align:center;font-variant-numeric:tabular-nums;
+  }
+  .wa-note{font-size:13.5px;color:#B9C9BE;margin-top:10px}
+  .wa-btn{
+    margin-top:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:rgba(255,255,255,.10);color:#D9E6DD;border:1px solid rgba(255,255,255,.18);
+    border-radius:12px;padding:12px 16px;font-weight:600;font-size:15px;cursor:default;
+  }
+
+  /* footer */
+  .site-foot{border-top:1px solid var(--line);margin-top:18px;padding-block:26px 34px}
+  .foot-in{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
+  .foot-brand{display:flex;align-items:center;gap:10px}
+  .foot-brand .mark{width:32px;height:32px;border-radius:9px}
+  .foot-brand span{font-weight:600;font-size:15px}
+  .foot-meta{font-size:13.5px;color:var(--muted)}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(14px)}
+  .reveal.in{opacity:1;transform:none;transition:opacity .6s ease, transform .6s ease}
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+  html{scroll-behavior:smooth}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="Eng Potter — الصفحة الرئيسية">
+      <!-- LOGO PLACEHOLDER: replace this SVG with <img src="logo.png" alt="Eng Potter" class="mark"> when the logo arrives -->
+      <svg class="mark" viewBox="0 0 64 64" role="img" aria-label="Eng Potter">
+        <rect width="64" height="64" rx="16" fill="#B9552A"/>
+        <path d="M32 14c5.2 3.1 8.6 7.4 8.6 12.2 0 4.6-3.4 8.4-8.6 11.2-5.2-2.8-8.6-6.6-8.6-11.2C23.4 21.4 26.8 17.1 32 14z" fill="#F9E7D8" opacity=".92"/>
+        <text x="32" y="49" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#FFF7EE" text-anchor="middle" letter-spacing="1.2">EP</text>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name latin">Eng Potter</span>
+        <span class="brand-sub">خدمات رقمية</span>
+      </span>
+    </a>
+    <nav class="head-nav" aria-label="تنقل">
+      <a href="#what">الخدمات</a>
+      <a href="#prices">الأسعار</a>
+      <a href="#products">المنتجات</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+    <a class="head-cta" href="#prices">الأسعار</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><span class="dot"></span>متجر خدمات <span class="latin">Eng Potter</span></span>
+      <h1>خدمات ترجمة وتصميم وبرمجة، <em>بأسعار مكتوبة من الأول</em></h1>
+      <p class="lead">ترجمة إنجليزي وعربي، تصميم بوستات ولوجوهات، شغل إكسل وتحليل بيانات، سكربتات بايثون، وكتابة سيرة ذاتية. تختار الخدمة، تعرف سعرها، وتبعتلنا.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#prices">
+          شوف الخدمات والأسعار
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#products">قسم المنتجات</a>
+      </div>
+      <ul class="facts">
+        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>أسعار معلنة قبل البدء</li>
+        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>بالجنيه المصري</li>
+        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>بالعربي والإنجليزي</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="what">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">إيه اللي بنعمله</span>
+        <h2>ست خدمات بسعر مكتوب</h2>
+        <p>اختار اللي محتاجه من تحت، وهتلاقي السعر مكتوب مع كل خدمة.</p>
+      </div>
+      <div class="do-grid">
+        <article class="do-card reveal">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></div>
+          <h3>ترجمة إنجليزي ↔ عربي</h3>
+          <p>نصوص ومستندات، من الإنجليزي للعربي والعكس، مع مراجعة لغوية للصياغة.</p>
+        </article>
+        <article class="do-card reveal">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="13.5" r="2.5"/><circle cx="8.5" cy="7.5" r="2.5"/><circle cx="6.5" cy="15.5" r="2.5"/><path d="M12 22a10 10 0 1 1 10-10"/></svg></div>
+          <h3>تصميم جرافيك</h3>
+          <p>بوستات سوشيال ميديا ولوجوهات، بألوان وخطوط مناسبة للنص العربي.</p>
+        </article>
+        <article class="do-card reveal">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></div>
+          <h3>إكسل وتحليل بيانات</h3>
+          <p>جداول ومعادلات وتقارير، وتنظيم بيانات مبعثرة في ملفات كتير.</p>
+        </article>
+        <article class="do-card reveal">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></div>
+          <h3>بايثون وأتمتة</h3>
+          <p>سكربتات توفّر وقت في المهام المتكررة، وتجميع البيانات من الملفات.</p>
+        </article>
+        <article class="do-card reveal">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg></div>
+          <h3>كتابة سيرة ذاتية</h3>
+          <p>سيرة مرتبة بالعربي أو الإنجليزي، جاهزة للتقديم على الوظائف.</p>
+        </article>
+        <article class="do-card reveal">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
+          <h3>وصف منتجات</h3>
+          <p>وصف عربي للمنتجات جاهز للمتاجر الإلكترونية، بأسلوب واضح ومباشر.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">الخدمات والأسعار</span>
+        <h2>الأسعار بالجنيه المصري</h2>
+        <p>كل الأسعار مكتوبة هنا. السعر اللي بتشوفه هو سعر الخدمة، وأي تفاصيل إضافية بتتقال قبل البدء.</p>
+      </div>
+
+      <div class="price-grid">
+        <article class="price-card reveal">
+          <h3><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>ترجمة إنجليزي ↔ عربي</h3>
+          <div class="price">150 <small>ج.م</small></div>
+          <div class="unit">لكل 1000 كلمة</div>
+          <div class="note"><span>أقل من 500 كلمة:</span> 75 ج.م</div>
+        </article>
+
+        <article class="price-card reveal">
+          <h3><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>مراجعة وتدقيق</h3>
+          <div class="price">30 <small>ج.م</small></div>
+          <div class="unit">للصفحة</div>
+          <div class="note"><span>تدقيق لغوي وإملائي</span> قبل التسليم</div>
+        </article>
+
+        <article class="price-card reveal">
+          <h3><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>وصف منتج</h3>
+          <div class="price">40 <small>ج.م</small></div>
+          <div class="unit">للمنتج الواحد</div>
+          <div class="note"><span>وصف عربي</span> جاهز للمتجر</div>
+        </article>
+
+        <article class="price-card reveal">
+          <h3><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>سيرة ذاتية</h3>
+          <div class="price">150 <small>ج.م</small></div>
+          <div class="unit">للسيرة</div>
+          <div class="note"><span>عربي أو إنجليزي</span> — نسخة جاهزة للتقديم</div>
+        </article>
+
+        <article class="price-card reveal">
+          <h3><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>شغل إكسل</h3>
+          <div class="price">350 <small>ج.م</small></div>
+          <div class="unit">للمشروع</div>
+          <div class="note"><span>مع تقرير:</span> 550 ج.م</div>
+        </article>
+
+        <article class="price-card reveal">
+          <h3><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>بايثون / أتمتة</h3>
+          <div class="price">500 <small>ج.م</small></div>
+          <div class="unit">سعر ثابت للمشروع</div>
+          <div class="note"><span>سكربت</span> حسب المهمة المطلوبة</div>
+        </article>
+
+        <article class="price-card reveal">
+          <h3><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>تصميم بوست</h3>
+          <div class="price">100 <small>ج.م</small></div>
+          <div class="unit">للبوست الواحد</div>
+          <div class="note"><span>3 بوستات:</span> 250 ج.م</div>
+        </article>
+
+        <article class="price-card reveal">
+          <h3><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a15 15 0 0 1 0 18"/><path d="M12 3a15 15 0 0 0 0 18"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/></svg>لوجو</h3>
+          <div class="price">300 <small>ج.م</small></div>
+          <div class="unit">للوجو</div>
+          <div class="note"><span>تصميم لوجو</span> لمشروعك أو صفحتك</div>
+        </article>
+      </div>
+
+      <div class="price-foot reveal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        الأسعار بالجنيه المصري. تفاصيل أي شغل إضافي بتتفق قبل البدء.
+      </div>
+    </div>
+  </section>
+
+  <section id="products">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">المنتجات</span>
+        <h2>قسم المنتجات</h2>
+        <p>قسم المنتجات لسه بيتجهز. أول ما يتوفر، هتلاقي هنا المنتجات بصورها وأسعارها.</p>
+      </div>
+      <div class="products-card reveal">
+        <span class="soon-chip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          قريبًا
+        </span>
+        <h3>رف المنتجات فاضي دلوقتي</h3>
+        <p>الصفحة دي بتعرض الخدمات والأسعار. الجزء الخاص بالمنتجات بيتجهز، وهيتضاف هنا بالصور والسعر.</p>
+        <div class="shelf" aria-hidden="true">
+          <div class="shelf-item">
+            <div class="thumb"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
+            <div class="bar"></div>
+            <div class="bar short"></div>
+          </div>
+          <div class="shelf-item">
+            <div class="thumb"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
+            <div class="bar"></div>
+            <div class="bar short"></div>
+          </div>
+          <div class="shelf-item">
+            <div class="thumb"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
+            <div class="bar"></div>
+            <div class="bar short"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">تواصل</span>
+        <h2>ابعتلنا على واتساب</h2>
+        <p>لو عندك سؤال عن خدمة أو سعر، أو عايز تطلب شغل، التواصل على واتساب.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-copy reveal">
+          <h3>إيه اللي محتاجه في الرسالة؟</h3>
+          <p>كل اللي محتاجينه عشان نرد عليك بسعر نهائي: الخدمة، وحجم الشغل، وأي ملف لو موجود.</p>
+          <ul>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>اسم الخدمة اللي محتاجها</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>عدد الكلمات أو الصفحات أو المنتجات</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>الملف أو صورة الشغل لو موجودة</li>
+          </ul>
+        </div>
+        <div class="wa-card reveal">
+          <div class="wa-top">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.26-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.24-8.24s8.24 3.7 8.24 8.24-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.79.96-.14.17-.29.19-.54.06-.25-.12-1.06-.39-2.02-1.25-.75-.67-1.25-1.49-1.4-1.74-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.83-.2-.48-.4-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.02 2.57c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>
+            واتساب
+          </div>
+          <div class="wa-number">الرقم هيتضاف هنا</div>
+          <div class="wa-note">مكان رقم الواتساب على الصفحة محجوز، وهيتحدّث بأول ما يتم تحديد الرقم الرسمي.</div>
+          <span class="wa-btn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg>
+            قريبًا
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="16" fill="#B9552A"/>
+        <path d="M32 14c5.2 3.1 8.6 7.4 8.6 12.2 0 4.6-3.4 8.4-8.6 11.2-5.2-2.8-8.6-6.6-8.6-11.2C23.4 21.4 26.8 17.1 32 14z" fill="#F9E7D8" opacity=".92"/>
+        <text x="32" y="49" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#FFF7EE" text-anchor="middle" letter-spacing="1.2">EP</text>
+      </svg>
+      <span class="latin">Eng Potter</span>
+    </div>
+    <div class="foot-meta">© 2026 <span class="latin">Eng Potter</span> — الأسعار بالجنيه المصري</div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var items = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    items.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+</body>
+</html>
