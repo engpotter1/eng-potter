@@ -1,4 +1,13 @@
-const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScS0aodWduKiR_JwvfS65qoTo64u3WmLjGiUtTGCwzoLuRa8Q/formResponse';
+const FORM_ID = '1FAIpQLScS0aodWduKiR_JwvfS65qoTo64u3WmLjGiUtTGCwzoLuRa8Q';
+const VIEW = `https://docs.google.com/forms/d/e/${FORM_ID}/viewform`;
+const POST = `https://docs.google.com/forms/d/e/${FORM_ID}/formResponse`;
+
+async function token() {
+  const r = await fetch(VIEW, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; EngPotterOrders/1.0)' } });
+  const html = await r.text();
+  const m = html.match(/name="fbzx"\s+value="(-?\d+)"/) || html.match(/fbzx\\?"\s*value=\\?"(-?\d+)/);
+  return m ? m[1] : null;
+}
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -25,13 +34,23 @@ export default async function handler(req, res) {
     return res.status(400).json({ ok: false, error: 'missing_fields' });
   }
   try {
-    const r = await fetch(FORM, {
+    const fbzx = await token();
+    const params = new URLSearchParams(fields);
+    params.set('fvv', '1');
+    params.set('pageHistory', '0');
+    params.set('submissionTimestamp', '-1');
+    if (fbzx) {
+      params.set('fbzx', fbzx);
+      params.set('partialResponse', `[null,null,"${fbzx}"]`);
+    }
+    const r = await fetch(POST, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams(fields).toString(),
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'Mozilla/5.0 (compatible; EngPotterOrders/1.0)' },
+      body: params.toString(),
       redirect: 'follow'
     });
-    return res.status(200).json({ ok: true, upstream: r.status });
+    const ok = r.status >= 200 && r.status < 400;
+    return res.status(ok ? 200 : 502).json({ ok, upstream: r.status, fbzx: !!fbzx });
   } catch (e) {
     return res.status(502).json({ ok: false, error: 'send_failed' });
   }
