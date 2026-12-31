@@ -271,6 +271,9 @@ main section{background:transparent}
 .of-sheet{margin-top:8px;min-height:48px;font-size:var(--t-m)}
 
 /* ---------- خلفية متحركة (نسخة أقوى) ---------- */
+#bgimg{position:fixed;inset:0;z-index:0;background-size:cover;background-position:center;background-repeat:no-repeat;opacity:0;transition:opacity 1.1s ease;pointer-events:none}
+#bgimg.on{opacity:.34}
+#bgimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(246,246,248,.60),rgba(246,246,248,.82))}
 #bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.2s ease}
 #bgfx.on{opacity:1}
 #bgfx .base{position:absolute;inset:-12%;background:
@@ -812,6 +815,17 @@ if(ofSheetBtn) ofSheetBtn.onclick=()=>{ if(!cur) return; const n=cur.name, sz=si
 
 
 /* ---------- خلفية متحركة (بتتحمّل بعد المحتوى) ---------- */
+function mountBgImg(){
+  if(document.getElementById("bgimg")) return;
+  const d=document.createElement("div");
+  d.id="bgimg"; d.setAttribute("aria-hidden","true");
+  document.body.prepend(d);
+  const im=new Image();
+  im.decoding="async";
+  im.onload=()=>{ d.style.backgroundImage='url("bg.webp")'; requestAnimationFrame(()=>d.classList.add("on")); };
+  im.onerror=()=>{};
+  im.src="bg.webp";
+}
 function mountBg(){
   if(document.getElementById("bgfx")) return;
   const d=document.createElement("div");
@@ -819,6 +833,7 @@ function mountBg(){
   d.innerHTML='<div class="base"></div><div class="sweep"></div><i class="b1"></i><i class="b2"></i><i class="b3"></i>';
   document.body.prepend(d);
   requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add("on")));
+  mountBgImg();
 }
 if(document.readyState==="complete") setTimeout(mountBg,500);
 else addEventListener("load",()=>setTimeout(mountBg,500));
