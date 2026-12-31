@@ -93,6 +93,29 @@ footer p{color:var(--mute)}
 @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.92)}}
 @keyframes out{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.intro{display:none}html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.card.pre{opacity:1;transform:none}}
+.card[data-open]{cursor:pointer}
+.sheet{position:fixed;inset:0;z-index:60;background:#00000080;display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sheet-in{position:relative;background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px 22px;box-shadow:0 -10px 40px #0003;-webkit-overflow-scrolling:touch}
+@media(min-width:900px){.sheet{align-items:center;padding:20px}.sheet-in{border-radius:20px;max-height:86vh}}
+.sheet-x{position:absolute;inset-inline-end:10px;inset-block-start:10px;width:42px;height:42px;border-radius:50%;background:#f2efe6;font-size:1.5rem;line-height:1;font-family:var(--head)}
+.sh-main{aspect-ratio:1;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:grid;place-items:center;background:#fff}
+.sh-main img{width:100%;height:100%;object-fit:contain}
+.thumbs{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:4px}
+.thumbs[hidden]{display:none}
+.thumbs button{flex:0 0 62px;width:62px;height:62px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;padding:0}
+.thumbs button[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.sheet h3{font-size:1.15rem;margin-top:14px;height:auto;-webkit-line-clamp:none}
+.sheet .desc{font-size:.92rem;color:#4a4a4a;margin-top:6px;line-height:1.6}
+.sheet .price{font-size:1.5rem;margin-top:10px}
+.qty{display:flex;align-items:center;gap:16px;margin-top:14px}
+.qty button{width:46px;height:46px;border:1px solid var(--line);border-radius:12px;font-size:1.35rem;font-weight:800;background:#fff;font-family:var(--head)}
+.qty button:active{background:#f4f1e8}
+.qty span{font-family:var(--head);font-weight:800;font-size:1.2rem;min-width:2.5ch;text-align:center}
+.total{margin-top:12px;font-size:.95rem;font-weight:700;color:#333}
+.total b{font-family:var(--head);font-size:1.3rem}
+.sheet .order{margin-top:16px;min-height:52px}
 </style>
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon-180.png">
@@ -131,6 +154,19 @@ footer p{color:var(--mute)}
 <noscript><p class="empty">لعرض المنتجات فعّل JavaScript، أو كلّمنا على <a href="https://wa.me/201037731767">واتساب</a>.</p></noscript>
 </main>
 
+<div class="sheet" id="sheet" hidden>
+<div class="sheet-in" role="dialog" aria-modal="true" aria-labelledby="sh-title">
+<button class="sheet-x" id="sh-x" type="button" aria-label="إغلاق">×</button>
+<div class="sh-main"><img id="sh-main" alt=""></div>
+<div class="thumbs" id="sh-thumbs"></div>
+<h3 id="sh-title"></h3>
+<p class="desc" id="sh-desc"></p>
+<p class="price" id="sh-price"></p>
+<div class="qty"><button id="sh-minus" type="button" aria-label="تقليل الكمية">−</button><span id="sh-n">1</span><button id="sh-plus" type="button" aria-label="زيادة الكمية">+</button></div>
+<p class="total" id="sh-total"></p>
+<a class="order" id="sh-order" target="_blank" rel="noopener">اطلب على واتساب</a>
+</div></div>
+
 <footer><div class="wrap">
 <h2>تواصل معانا</h2>
 <a class="num" href="https://wa.me/201037731767" target="_blank" rel="noopener" dir="ltr">+20 101 395 5716</a>
@@ -144,14 +180,15 @@ const WA = "201037731767";
 const CATS = ["ترجمة ولغات","كتابة ومحتوى","تصميم","بيانات وبرمجة","سماعات وصوتيات","أجهزة منزلية","إضاءة","شعر وتجميل"];
 // [الاسم, السعر, رقم التصنيف, الرسمة, كلمات بحث, رابط/صورة data: اختياري]
 const PRODUCTS = [
- ["سماعة Anker Soundcore R50i",749,4,"buds","سماعه سماعات انكر anker soundcore r50i ايربودز بلوتوث earbuds","earbuds.jpg"],
- ["مكواة بخار عمودية محمولة",750,5,"steamer","مكواه بخار عموديه ملابس steamer iron كوي","steamer.jpg"],
- ["شبكة إضاءة LED 2×2 متر",450,6,"net","شبكه اضائه led لمبه نور زينه light net","led.jpg"],
- ["الفرشة الحرارية الدوارة",900,7,"brush","فرشه حراريه دواره hot air brush شعر تصفيف","hotbrush.jpg"],
- ["دفاية محمولة 1500 واط",700,5,"heater","دفايه heater تدفئه شتاء 1500 واط محموله","heater.jpg"],
- ["فرشاة وان ستيب الأصلية",370,7,"onestep","فرشاه وان ستيب one step hair brush شعر","onestep.jpg"],
- ["جهاز عرض فيديو واي فاي LED",2300,5,"projector","بروجيكتور projector جهاز عرض واي فاي led سينما","projector.jpg"]
+ ["سماعة Anker Soundcore R50i",749,4,"buds","سماعه سماعات انكر anker soundcore r50i ايربودز بلوتوث earbuds","earbuds.jpg","سماعة بلوتوث لاسلكية بعلبة شحن، صوت نقي واستخدام مريح طول اليوم.",["earbuds.jpg","earbuds-2.jpg","earbuds-3.jpg","earbuds-4.jpg","earbuds-5.jpg","earbuds-6.jpg"]],
+ ["مكواة بخار عمودية محمولة",750,5,"steamer","مكواه بخار عموديه ملابس steamer iron كوي","steamer.jpg","مكواة بخار عمودية محمولة، تكوي من غير طاولة كوي ومناسبة للسفر.",["steamer.jpg","steamer-2.jpg","steamer-3.jpg","steamer-4.jpg"]],
+ ["شبكة إضاءة LED 2×2 متر",450,6,"net","شبكه اضائه led لمبه نور زينه light net","led.jpg","شبكة إضاءة LED مقاس 2×2 متر، للزينة والمناسبات.",["led.jpg","led-2.jpg","led-3.jpg","led-4.jpg"]],
+ ["الفرشة الحرارية الدوارة",900,7,"brush","فرشه حراريه دواره hot air brush شعر تصفيف","hotbrush.jpg","فرشاة تصفيف حرارية دوارة، 3 مستويات حرارة، وسلك دوّار 360°.",["hotbrush.jpg","hotbrush-2.jpg","hotbrush-3.jpg","hotbrush-4.jpg","hotbrush-5.jpg"]],
+ ["دفاية محمولة 1500 واط",700,5,"heater","دفايه heater تدفئه شتاء 1500 واط محموله","heater.jpg","دفاية محمولة بقوة 1500 واط، مناسبة للغرفة والمكتب.",["heater.jpg","heater-2.jpg","heater-3.jpg","heater-4.jpg"]],
+ ["فرشاة وان ستيب الأصلية",370,7,"onestep","فرشاه وان ستيب one step hair brush شعر","onestep.jpg","فرشاة وان ستيب بثلاثة أوضاع حرارة وسرعة، وسلك دوّار 1.5 متر.",["onestep.jpg","onestep-2.jpg","onestep-3.jpg","onestep-4.jpg","onestep-5.jpg"]],
+ ["جهاز عرض فيديو واي فاي LED",2300,5,"projector","بروجيكتور projector جهاز عرض واي فاي led سينما","projector.jpg","جهاز عرض LED واي فاي مع ريموت، يتوصل بالموبايل ويتعرض على الحائط.",["projector.jpg","projector-2.jpg","projector-3.jpg","projector-4.jpg","projector-5.jpg"]]
 ];
+// [الاسم, السعر, رقم التصنيف, الرسمة, كلمات بحث, الصورة الرئيسية, الوصف, كل الصور]
 // [الاسم, السعر, رقم التصنيف, الرسمة, كلمات بحث, الوحدة]
 const SERVICES = [
  ["ترجمة عربي ⇄ إنجليزي",150,0,"translate","ترجمه translation انجليزي عربي مستند","لكل 1000 كلمة · أقل من 500: 75 ج.م"],
@@ -198,7 +235,7 @@ const norm = s => s.toLowerCase()
   .replace(/\s+/g," ").trim();
 
 const items = [
-  ...PRODUCTS.map(p=>({name:p[0],price:p[1],cat:p[2],art:p[3],keys:p[4],img:p[5],type:"products"})),
+  ...PRODUCTS.map(p=>({name:p[0],price:p[1],cat:p[2],art:p[3],keys:p[4],img:p[5],desc:p[6],imgs:p[7],type:"products"})),
   ...SERVICES.map(p=>({name:p[0],price:p[1],cat:p[2],art:p[3],keys:p[4],unit:p[5],type:"services"}))
 ];
 items.forEach((it,i)=>{
@@ -213,6 +250,14 @@ items.forEach((it,i)=>{
   <p class="meta">${it.type==="products"?"<span>الدفع عند الاستلام ·</span> <span>توصيل لكل المحافظات</span>":"<span>خدمة رقمية ·</span> <span>التفاصيل على واتساب</span>"}</p>
   <a class="order" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}" aria-label="اطلب ${it.name}">اطلب</a>`;
   it.el = li;
+  if(it.type==="products"){
+    li.dataset.open="1"; li.tabIndex=0;
+    li.addEventListener("click",e=>{if(e.target.closest("a"))return; openSheet(it);});
+    li.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault(); openSheet(it);}});
+  }else{
+    li.dataset.open="1";
+    li.addEventListener("click",e=>{if(e.target.closest("a"))return; const a=li.querySelector("a.order"); if(a) window.open(a.href,"_blank","noopener");});
+  }
   $(`#${it.type} .grid`).append(li);
 });
 
@@ -255,6 +300,7 @@ function showResults(){
     b.innerHTML=`<span>${it.name}</span><b>${money(it.price)}</b>`;
     b.onclick=()=>{
       results.hidden=true; q.blur();
+      if(it.type==="products"){openSheet(it);return;}
       it.el.classList.remove("pre"); it.el.classList.add("hit");
       it.el.scrollIntoView({block:"center"});
       setTimeout(()=>it.el.classList.remove("hit"),1800);
@@ -282,6 +328,48 @@ if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: red
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove("pre");io.unobserve(e.target)}}),{threshold:.08});
   items.forEach(it=>{it.el.classList.add("pre");io.observe(it.el)});
 }
+/* ---------- تفاصيل المنتج ---------- */
+const sheet=$("#sheet");
+let cur=null, qty=1;
+function waOrder(it,n){
+  const m=`السلام عليكم، عايز أطلب: ${it.name} — الكمية: ${n} — الإجمالي: ${money(it.price*n)}`;
+  return `https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
+}
+function renderSheet(){
+  if(!cur) return;
+  $("#sh-title").textContent=cur.name;
+  $("#sh-desc").textContent=cur.desc||"";
+  $("#sh-price").textContent=money(cur.price);
+  $("#sh-n").textContent=qty;
+  $("#sh-total").innerHTML=`الإجمالي: <b>${money(cur.price*qty)}</b>`;
+  $("#sh-order").href=waOrder(cur,qty);
+  $("#sh-order").setAttribute("aria-label","اطلب "+cur.name+" على واتساب");
+}
+function openSheet(it){
+  cur=it; qty=1;
+  const imgs=it.imgs&&it.imgs.length?it.imgs:(it.img?[it.img]:[]);
+  const main=$("#sh-main"), th=$("#sh-thumbs");
+  if(imgs.length){main.src=imgs[0]; main.alt=it.name;}
+  th.innerHTML="";
+  imgs.forEach((src,i)=>{
+    const b=document.createElement("button");
+    b.type="button"; b.setAttribute("aria-pressed",i===0); b.setAttribute("aria-label","صورة "+(i+1));
+    b.innerHTML=`<img src="${src}" alt="" loading="lazy">`;
+    b.onclick=()=>{main.src=src; [...th.children].forEach(x=>x.setAttribute("aria-pressed",x===b));};
+    th.append(b);
+  });
+  th.hidden = imgs.length<2;
+  renderSheet();
+  sheet.hidden=false; document.body.style.overflow="hidden";
+  $("#sh-x").focus();
+}
+function closeSheet(){sheet.hidden=true; document.body.style.overflow=""; cur=null;}
+$("#sh-x").onclick=closeSheet;
+sheet.addEventListener("click",e=>{if(e.target===sheet)closeSheet();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!sheet.hidden)closeSheet();});
+$("#sh-minus").onclick=()=>{qty=Math.max(1,qty-1); renderSheet();};
+$("#sh-plus").onclick=()=>{qty=Math.min(99,qty+1); renderSheet();};
+
 </script>
 </body>
 </html>
