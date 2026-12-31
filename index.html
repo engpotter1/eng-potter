@@ -246,6 +246,26 @@ body{background:
 main section{background:transparent}
 .card,.dig{box-shadow:0 1px 2px #0000000a,0 6px 18px #00000006}
 .topbar,.trust{backdrop-filter:saturate(1.1)}
+
+/* ---------- استمارة الطلب ---------- */
+.of{background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding:var(--s3);box-shadow:0 1px 2px #0000000a,0 6px 18px #00000006}
+.of-sub{font-size:var(--t-s);color:var(--mute);margin-bottom:var(--s3);line-height:1.7}
+.of-grid{display:grid;gap:var(--s2)}
+@media(min-width:700px){.of-grid{grid-template-columns:1fr 1fr}.of-grid .full{grid-column:1/-1}}
+.of-f{display:block}
+.of-f span{display:block;font-size:var(--t-xs);font-weight:700;margin-bottom:4px}
+.of-f span b{color:#b3261e}
+.of-f input,.of-f textarea{width:100%;border:1px solid var(--line);border-radius:var(--r-s);padding:11px 12px;font:inherit;font-size:var(--t-m);background:#fafafa;min-height:46px;color:var(--ink)}
+.of-f textarea{min-height:74px;resize:vertical;line-height:1.6}
+.of-f input:focus,.of-f textarea:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px #C9A22733;background:#fff}
+.of-btn{margin-top:var(--s3);width:100%;min-height:50px;border:0;border-radius:var(--r-s);background:var(--gold);color:#fff;font:800 var(--t-l) var(--head);cursor:pointer}
+.of-btn:disabled{opacity:.6}
+.of-done{margin-top:var(--s3);background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:var(--r-s);padding:var(--s3);font-size:var(--t-m);line-height:1.7}
+.of-done strong{display:block;font-size:var(--t-l);margin-bottom:4px}
+.of-alt{font-size:var(--t-xs);color:var(--mute);margin-top:var(--s2);text-align:center}
+.of-alt a{text-decoration:underline}
+.of-link{display:block;text-align:center;font-size:var(--t-xs);margin-top:6px;color:#7a5f12;text-decoration:underline;padding:4px}
+.of-sheet{margin-top:8px;min-height:48px;font-size:var(--t-m)}
 </style>
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon-180.png">
@@ -370,6 +390,28 @@ main section{background:transparent}
 </section>
 <div class="empty" id="empty" hidden><strong>لا توجد نتائج</strong>جرّب كلمة تانية، أو ابعتلنا على <a href="https://wa.me/201037731767" target="_blank" rel="noopener"><u>واتساب</u></a>.</div>
 <noscript><p class="empty">لعرض المنتجات فعّل JavaScript، أو كلّمنا على <a href="https://wa.me/201037731767">واتساب</a>.</p></noscript>
+<section id="order" aria-labelledby="ho">
+<h2 class="title" id="ho">اطلب أونلاين</h2>
+<div class="of">
+<p class="of-sub">اكتب بياناتك تحت، وهنكلمك على واتساب لتأكيد التوصيل.</p>
+<form id="order-form" action="https://docs.google.com/forms/d/e/1FAIpQLScS0aodWduKiR_JwvfS65qoTo64u3WmLjGiUtTGCwzoLuRa8Q/formResponse" method="POST" target="of-sink">
+<div class="of-grid">
+<label class="of-f"><span>الاسم بالكامل <b>*</b></span><input name="entry.739923352" type="text" autocomplete="name" required></label>
+<label class="of-f"><span>رقم الموبايل <b>*</b></span><input name="entry.539124046" type="tel" inputmode="tel" autocomplete="tel" required></label>
+<label class="of-f"><span>المحافظة <b>*</b></span><input name="entry.652081148" type="text" autocomplete="address-level1" required></label>
+<label class="of-f"><span>المنتج <b>*</b></span><input name="entry.1270418694" id="of-product" type="text" required></label>
+<label class="of-f"><span>المقاس أو النوع</span><input name="entry.611316287" id="of-variant" type="text" placeholder="لو المنتج ليه مقاس"></label>
+<label class="of-f"><span>الكمية <b>*</b></span><input name="entry.323186203" type="number" inputmode="numeric" min="1" max="99" value="1" required></label>
+<label class="of-f full"><span>العنوان بالتفصيل (الشارع وعلامة مميزة) <b>*</b></span><textarea name="entry.917372229" required></textarea></label>
+<label class="of-f full"><span>ملاحظة (اختياري)</span><textarea name="entry.532174147"></textarea></label>
+</div>
+<button class="of-btn" id="of-submit" type="submit">ابعت الطلب</button>
+<p class="of-alt">أو <a href="https://wa.me/201037731767" target="_blank" rel="noopener">اطلب على واتساب</a> زي الأول.</p>
+</form>
+<div class="of-done" id="of-done" role="status" hidden><strong>تم استلام طلبك</strong>هنكلمك على واتساب لتأكيد التوصيل.</div>
+</div>
+<iframe name="of-sink" id="of-sink" title="إرسال الطلب" aria-hidden="true" tabindex="-1" style="position:absolute;width:0;height:0;border:0;opacity:0"></iframe>
+</section>
 </main>
 
 <div class="sheet" id="sheet" hidden>
@@ -385,6 +427,7 @@ main section{background:transparent}
 <div class="qty"><button id="sh-minus" type="button" aria-label="تقليل الكمية">−</button><span id="sh-n">1</span><button id="sh-plus" type="button" aria-label="زيادة الكمية">+</button></div>
 <p class="total" id="sh-total"></p>
 <a class="order" id="sh-order" target="_blank" rel="noopener">اطلب على واتساب</a>
+<button class="of-btn of-sheet" id="sh-form" type="button">اطلب بالفورم</button>
 </div></div>
 
 <footer><div class="wrap">
@@ -490,7 +533,8 @@ items.forEach((it,i)=>{
   <p class="price">${money(it.price)}${it.unit?`<small>${it.unit}</small>`:""}</p>
   <p class="avail">الطلب على واتساب</p>
   <p class="meta">${it.type==="products"?"<span>الدفع عند الاستلام ·</span> <span>توصيل لكل المحافظات</span>":"<span>خدمة رقمية ·</span> <span>التفاصيل على واتساب</span>"}</p>
-  <a class="order" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}" aria-label="اطلب ${it.name}">اطلب</a>`;
+  <a class="order" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}" aria-label="اطلب ${it.name}">اطلب</a>
+  <a class="of-link" href="#order" data-of="${(it.name||"").replace(/"/g,"&quot;")}">اطلب بالفورم</a>`;
   it.el = li;
   if(it.type==="products"){
     li.dataset.open="1"; li.tabIndex=0;
@@ -647,7 +691,8 @@ function cardHTML(it){
   <p class="price">${money(it.price)}${it.unit?`<small>${it.unit}</small>`:""}</p>
   <p class="avail">الطلب على واتساب</p>
   <p class="meta"><span>الدفع عند الاستلام ·</span> <span>توصيل لكل المحافظات</span></p>
-  <a class="order" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(`السلام عليكم، عايز أطلب: ${it.name} — ${money(it.price)}`)}" aria-label="اطلب ${it.name}">اطلب</a>`;
+  <a class="order" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(`السلام عليكم، عايز أطلب: ${it.name} — ${money(it.price)}`)}" aria-label="اطلب ${it.name}">اطلب</a>
+  <a class="of-link" href="#order" data-of="${(it.name||"").replace(/"/g,"&quot;")}">اطلب بالفورم</a>`;
 }
 function addProducts(list){
   list.forEach(p=>{
@@ -683,6 +728,39 @@ fetch("products.json",{cache:"no-store"})
   .then(d=>{ addProducts((d&&d.products&&d.products.length)?d.products:FALLBACK); fillStrip(); })
   .catch(()=>{ addProducts(FALLBACK); fillStrip(); });
 
+
+
+/* ---------- استمارة الطلب ---------- */
+const ofForm=$("#order-form"), ofDone=$("#of-done"), ofProd=$("#of-product"), ofVar=$("#of-variant");
+function ofPrefill(name,variant){
+  if(!ofForm) return;
+  if(name&&ofProd) ofProd.value=name;
+  if(ofVar) ofVar.value=variant||"";
+  ofForm.hidden=false; if(ofDone) ofDone.hidden=true;
+  const b=$("#of-submit"); if(b) b.disabled=false;
+  const sec=$("#order"); if(sec) sec.scrollIntoView({behavior:"smooth",block:"start"});
+  setTimeout(()=>{ if(ofProd){ try{ ofProd.focus({preventScroll:true}); }catch(e){ ofProd.focus(); } } },450);
+}
+document.addEventListener("click",e=>{
+  const a=e.target.closest("a.of-link");
+  if(a){ e.preventDefault(); ofPrefill(a.dataset.of||"",a.dataset.var||""); }
+});
+if(ofForm){
+  ofForm.addEventListener("submit",()=>{
+    const b=$("#of-submit"); if(b) b.disabled=true;
+    setTimeout(()=>{ ofForm.hidden=true; if(ofDone){ ofDone.hidden=false; ofDone.scrollIntoView({behavior:"smooth",block:"center"}); } },700);
+  });
+}
+document.querySelectorAll(".dig").forEach(c=>{
+  const h=c.querySelector("h3"), o=c.querySelector("a.order");
+  if(!h||!o||c.querySelector(".of-link")) return;
+  const a=document.createElement("a");
+  a.className="of-link"; a.href="#order";
+  a.dataset.of=h.textContent.trim(); a.textContent="اطلب بالفورم";
+  o.insertAdjacentElement("afterend",a);
+});
+const ofSheetBtn=$("#sh-form");
+if(ofSheetBtn) ofSheetBtn.onclick=()=>{ if(!cur) return; const n=cur.name, sz=size; closeSheet(); ofPrefill(n,sz||""); };
 
 addEventListener("scroll",()=>{const t=document.querySelector(".topbar");if(t)t.classList.toggle("compact",scrollY>70);},{passive:true});
 </script>
