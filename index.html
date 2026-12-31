@@ -395,10 +395,11 @@ function addProducts(list){
   });
   apply();
 }
+const FALLBACK=[{"id": "taager-earbuds", "platform": "Taager", "title": "سماعة Anker Soundcore R50i", "price": 749, "category": "سماعات وصوتيات", "desc": "سماعة بلوتوث لاسلكية بعلبة شحن، صوت نقي واستخدام مريح طول اليوم.", "keys": "سماعه سماعات انكر anker soundcore r50i ايربودز بلوتوث earbuds", "images": ["earbuds.jpg", "earbuds-2.jpg", "earbuds-3.jpg", "earbuds-4.jpg", "earbuds-5.jpg", "earbuds-6.jpg"]}, {"id": "taager-steamer", "platform": "Taager", "title": "مكواة بخار عمودية محمولة", "price": 750, "category": "أجهزة منزلية", "desc": "مكواة بخار عمودية محمولة، تكوي من غير طاولة كوي ومناسبة للسفر.", "keys": "مكواه بخار عموديه ملابس steamer iron كوي", "images": ["steamer.jpg", "steamer-2.jpg", "steamer-3.jpg", "steamer-4.jpg"]}, {"id": "taager-led", "platform": "Taager", "title": "شبكة إضاءة LED 2×2 متر", "price": 450, "category": "إضاءة", "desc": "شبكة إضاءة LED مقاس 2×2 متر، للزينة والمناسبات.", "keys": "شبكه اضائه led لمبه نور زينه light net", "images": ["led.jpg", "led-2.jpg", "led-3.jpg", "led-4.jpg"]}, {"id": "taager-hotbrush", "platform": "Taager", "title": "الفرشة الحرارية الدوارة", "price": 900, "category": "شعر وتجميل", "desc": "فرشاة تصفيف حرارية دوارة، 3 مستويات حرارة، وسلك دوّار 360°.", "keys": "فرشه حراريه دواره hot air brush شعر تصفيف", "images": ["hotbrush.jpg", "hotbrush-2.jpg", "hotbrush-3.jpg", "hotbrush-4.jpg", "hotbrush-5.jpg"]}, {"id": "taager-heater", "platform": "Taager", "title": "دفاية محمولة 1500 واط", "price": 700, "category": "أجهزة منزلية", "desc": "دفاية محمولة بقوة 1500 واط، مناسبة للغرفة والمكتب.", "keys": "دفايه heater تدفئه شتاء 1500 واط محموله", "images": ["heater.jpg", "heater-2.jpg", "heater-3.jpg", "heater-4.jpg"]}, {"id": "taager-onestep", "platform": "Taager", "title": "فرشاة وان ستيب الأصلية", "price": 370, "category": "شعر وتجميل", "desc": "فرشاة وان ستيب بثلاثة أوضاع حرارة وسرعة، وسلك دوّار 1.5 متر.", "keys": "فرشاه وان ستيب one step hair brush شعر", "images": ["onestep.jpg", "onestep-2.jpg", "onestep-3.jpg", "onestep-4.jpg", "onestep-5.jpg"]}, {"id": "taager-projector", "platform": "Taager", "title": "جهاز عرض فيديو واي فاي LED", "price": 2300, "category": "إلكترونيات", "desc": "جهاز عرض LED واي فاي مع ريموت، يتوصل بالموبايل ويتعرض على الحائط.", "keys": "بروجيكتور projector جهاز عرض واي فاي led سينما", "images": ["projector.jpg", "projector-2.jpg", "projector-3.jpg", "projector-4.jpg", "projector-5.jpg"]}];
 fetch("products.json",{cache:"no-store"})
-  .then(r=>r.json())
-  .then(d=>{ addProducts(d.products||[]); })
-  .catch(()=>{ $("#hp").textContent="المنتجات (تعذّر تحميل القائمة، حدّث الصفحة)"; });
+  .then(r=>{ if(!r.ok) throw 0; return r.json(); })
+  .then(d=>{ addProducts((d&&d.products&&d.products.length)?d.products:FALLBACK); })
+  .catch(()=>{ addProducts(FALLBACK); });
 
 </script>
 </body>
